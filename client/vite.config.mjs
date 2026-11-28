@@ -28,7 +28,6 @@ export default defineConfig(({ mode }) => {
         if (/\/node_modules\/(?:@firebase|firebase)\//.test(id)) return "firebase";
         if (/recharts|d3-|victory|decimal\.js/.test(id)) return "charts";
         if (/@apollo|graphql|@wry|optimism|zen-observable/.test(id)) return "data";
-        if (/@mui|@emotion/.test(id)) return "ui";
         if (/framer-motion|motion-dom|motion-utils/.test(id)) return "motion";
         return "vendor";
       } } },
