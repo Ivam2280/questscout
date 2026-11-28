@@ -1,0 +1,93 @@
+.auth-page {
+  --auth-bg: #080809;
+  --auth-surface: #0d0d0f;
+  --auth-accent: #ef4a3b;
+  --auth-text: #f7f4f2;
+  --auth-muted: #9b9693;
+  --auth-line: rgba(255, 255, 255, 0.11);
+
+  display: flex;
+  min-width: 320px;
+  min-height: calc(100svh - 82px);
+  align-items: center;
+  justify-content: center;
+  padding: clamp(38px, 5vw, 72px) clamp(22px, 4vw, 64px);
+  color: var(--auth-text);
+  background: var(--auth-bg);
+  font-family: "DM Sans", sans-serif;
+}
+
+.auth-layout {
+  display: grid;
+  width: min(100%, 1120px);
+  min-height: 610px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(460px, 1.05fr);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: #101012;
+  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.48);
+}
+
+.auth-showcase {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: url("../../assets/auth-login-investigation.jpg") center 54% / cover no-repeat;
+}
+
+.auth-showcase::before {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 6, 0.08) 0%, transparent 62%, rgba(8, 8, 9, 0.28) 100%),
+    linear-gradient(180deg, rgba(5, 5, 6, 0.06) 0%, transparent 60%, rgba(5, 5, 6, 0.3) 100%);
+  content: "";
+}
+
+.auth-showcase::after {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  .auth-layout {
+    transform: translateY(-24px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .auth-layout {
+    min-height: 590px;
+    grid-template-columns: minmax(300px, 0.72fr) minmax(450px, 1.28fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .auth-page {
+    min-height: calc(100svh - 82px);
+    padding: 36px 22px 48px;
+  }
+
+  .auth-layout {
+    width: min(100%, 540px);
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .auth-showcase {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .auth-page {
+    min-height: calc(100svh - 72px);
+    align-items: flex-start;
+    padding: 24px 14px 42px;
+  }
+
+  .auth-layout {
+    border-radius: 13px;
+    transform: translateY(64px);
+  }
+}
