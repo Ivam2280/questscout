@@ -18,30 +18,30 @@ const EscapeRoomCard = ({ room }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0e] via-transparent to-transparent opacity-100" />
       </div>
 
-      <div className="p-5 flex flex-col gap-3">
+      <div className="flex flex-col gap-2 p-3 sm:gap-3 sm:p-5">
         {room.genre && (
           <div className="flex items-center">
-            <span className="text-[16.94px] uppercase tracking-[0.25em] text-[#e74c3c] font-['Barlow_Condensed'] font-bold">
+            <span className="font-['Barlow',sans-serif] text-[0.68rem] font-extrabold uppercase tracking-[0.1em] text-[#e74c3c] sm:text-[0.8rem] sm:tracking-[0.12em]">
               {room.genre}
             </span>
           </div>
         )}
 
-        <h3 className="font-['Bebas_Neue',cursive] text-4xl tracking-[0.05em] text-white uppercase group-hover:text-[#e74c3c] transition-colors duration-300 leading-[0.9] line-clamp-1 -mt-1">
+        <h3 className="font-['Barlow',sans-serif] text-[1.15rem] font-black uppercase tracking-[0.01em] text-white group-hover:text-[#e74c3c] transition-colors duration-200 leading-none line-clamp-2 sm:text-[1.9rem]">
           {room.theme}
         </h3>
 
-        <div className="flex items-center gap-4 pt-1 border-t border-[#1c1c21] text-[16.94px] font-semibold text-[#b0b0ba] uppercase tracking-[0.121em] font-['Barlow_Condensed']">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[#1c1c21] pt-1 font-['DM_Sans',sans-serif] text-[0.68rem] font-semibold uppercase tracking-[0.02em] text-[#b0b0ba] sm:gap-4 sm:text-[0.85rem] sm:tracking-[0.04em]">
           <span className="flex items-center gap-2">
-            <FaUsers className="text-[#c0392b] text-[16.94px]" />
+            <FaUsers className="text-xs text-[#c0392b] sm:text-[16.94px]" />
             {room.playersMin}-{room.playersMax}
           </span>
           <span className="flex items-center gap-2">
-            <FaChild className="text-[#c0392b] text-[16.94px]" />
+            <FaChild className="text-xs text-[#c0392b] sm:text-[16.94px]" />
             {ageValue}
           </span>
           <span className="flex items-center gap-2">
-            <FaClock className="text-[#c0392b] text-[16.94px]" />
+            <FaClock className="text-xs text-[#c0392b] sm:text-[16.94px]" />
             {room.duration} MIN
           </span>
         </div>

@@ -1,89 +1,117 @@
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import ScrollToTop from "../../components/ScrollToTopWrapper/ScrollToTopWrapper";
-import NavButtonComponent from "../../components/NavButtonComponent/NavButtonComponent";
+import "./AboutUsPage.css";
 
-const AboutUsPage = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
+const COMPANY_FACTS = [
+  { value: "10,000+", label: "Guests welcomed" },
+  { value: "2,500+", label: "Sessions completed" },
+  { value: "4.9/5", label: "Average guest rating" },
+  { value: "96%", label: "Would recommend us" },
+];
 
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
+const STORY_SECTIONS = [
+  {
+    title: "Created in",
+    accent: "Kharkiv",
+    paragraphs: [
+      "QuestScout was created in Kharkiv around one simple idea: a quest room should feel like a complete story, not a collection of unrelated locks and riddles.",
+      "Every experience begins with an atmosphere and a reason for the team to enter the room. The setting, discoveries and challenges are then shaped around that story so the session feels coherent from the first clue to the final answer.",
+    ],
+  },
+  {
+    title: "Designed for the",
+    accent: "whole team",
+    paragraphs: [
+      "The best moments happen when every player has something meaningful to contribute. That is why our rooms are built around shared observation, communication and decisions rather than one person solving everything alone.",
+      "Different details connect across the room, separate ideas become one solution, and progress belongs to the group. The result is an experience that works for first-time players and experienced teams alike.",
+    ],
+  },
+  {
+    title: "Always improving the",
+    accent: "experience",
+    paragraphs: [
+      "A finished room is never treated as finished work. We continue to review the pacing, clarity and reliability of every session, using real player feedback to make each visit smoother without removing the challenge.",
+      "Our goal remains the same: create thoughtful stories that bring people together and give them something worth discussing after the door opens.",
+    ],
+  },
+];
 
+function AboutUsPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-900 to-zinc-950 text-slate-100">
-      <div className="max-w-6xl mx-auto px-6 py-16 md:px-12 lg:px-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isLoaded ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 relative inline-block">
-            <span className="relative z-10 underline decoration-orange-600">
-              About QuestScout
-            </span>
-          </h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={isLoaded ? { opacity: 1 } : {}}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-lg md:text-xl text-orange-300 font-medium"
-          >
-            Where adventure meets puzzle-solving
-          </motion.p>
-        </motion.div>
+    <main className="about-page">
+      <section className="about-banner" aria-labelledby="about-title">
+        <p className="about-banner-label">About us</p>
+        <h1 id="about-title">
+          The story behind <span>QuestScout</span>
+        </h1>
+      </section>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isLoaded ? { opacity: 1 } : {}}
-          transition={{ delay: 0.4, duration: 0.6 }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20"
-        >
-          <motion.div
-            whileHover={{ y: -5 }}
-            className="bg-zinc-800/50 backdrop-blur-sm rounded-xl p-8 md:p-10 shadow-lg border border-zinc-700/50"
-          >
-            <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orange-400">
-              Our Mission
-            </h2>
-            <p className="text-lg md:text-xl leading-relaxed mb-6">
-              At <span className="font-bold text-orange-400">QuestScout</span>,
-              we create unforgettable quest room experiences that challenge the
-              mind and spark the imagination. Each adventure is meticulously
-              crafted to transport you to another world.
-            </p>
-            <p className="text-lg md:text-xl leading-relaxed">
-              Whether you're defusing a bomb, solving an ancient mystery, or
-              escaping a haunted mansion, you'll need teamwork, creativity, and
-              quick thinking to succeed.
-            </p>
-          </motion.div>
+      <section className="about-introduction" aria-label="Our story">
+        <div className="about-copy">
+          <p>
+            QuestScout creates immersive quest room experiences for teams who enjoy
+            noticing details, connecting ideas and solving something together. What
+            started as a small collection of original stories has grown into a place
+            where friends, families and colleagues can step away from the everyday,
+            enter a carefully constructed world and share an experience that depends
+            on every person in the room. Since opening, we have welcomed thousands of
+            guests with different backgrounds and levels of experience, from teams
+            entering their first quest to players returning for a new challenge. Each
+            session has helped us understand what makes a story engaging, a puzzle fair
+            and a shared victory genuinely memorable.
+          </p>
+          <p>
+            We believe a memorable room needs more than difficult puzzles. It needs a
+            clear story, a convincing atmosphere and challenges that make every player
+            part of the outcome.
+          </p>
+        </div>
+      </section>
 
-          <motion.div
-            whileHover={{ y: -5 }}
-            className="bg-zinc-800/50 backdrop-blur-sm rounded-xl p-8 md:p-10 shadow-lg border border-zinc-700/50"
-          >
-            <h2 className="text-2xl md:text-3xl font-bold mb-6 text-orange-400">
-              The Experience
-            </h2>
-            <p className="text-lg md:text-xl leading-relaxed mb-6">
-              Our rooms feature state-of-the-art technology, intricate puzzles,
-              and immersive storytelling. Every detail is designed to create a
-              completely believable environment that will challenge all your
-              senses.
-            </p>
-            <p className="text-lg md:text-xl leading-relaxed">
-              Perfect for team building, date nights, or just fun with friends,
-              our experiences create memories that last long after you've
-              escaped.
-            </p>
-          </motion.div>
-        </motion.div>
+      <section className="about-facts" aria-label="QuestScout in numbers">
+        <dl className="about-facts-grid">
+          {COMPANY_FACTS.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.value}</dt>
+              <dd>{fact.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <div className="about-story-sections">
+        {STORY_SECTIONS.map((section) => (
+          <section className="about-story-section" key={section.accent}>
+            <div className="about-story-inner">
+              <h2>
+                {section.title} <span>{section.accent}</span>
+              </h2>
+              <div className="about-story-copy">
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
       </div>
-    </div>
+
+      <section className="about-cta" aria-labelledby="about-cta-title">
+        <h2 id="about-cta-title">
+          Come experience it <span>yourself</span>
+        </h2>
+        <p>Choose a story, gather your team and reserve your time.</p>
+        <div className="about-cta-actions">
+          <Link className="about-cta-primary" to="/escaperooms">
+            Choose a room
+          </Link>
+          <Link className="about-cta-secondary" to="/#how-it-works">
+            How it works
+          </Link>
+        </div>
+      </section>
+    </main>
   );
-};
+}
 
 export default ScrollToTop(AboutUsPage);
