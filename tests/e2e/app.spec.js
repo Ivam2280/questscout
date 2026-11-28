@@ -43,7 +43,7 @@ test("registration works without Google or an email provider", async ({ page }) 
   await page.getByRole("button", { name: "Register Profile" }).click();
   await expect(page).toHaveURL(/\/home$/);
   await page.goto("/myaccount");
-  await expect(page.getByText("Taylor", { exact: true }).first()).toBeVisible();
+  await expect(page.locator(".account-summary h2")).toHaveText("Taylor Visitor");
 });
 
 test("email and password sign-in works with optional providers disabled", async ({ page, request }) => {
@@ -52,7 +52,7 @@ test("email and password sign-in works with optional providers disabled", async 
   await page.locator('input[name="email"]').fill(user.email);
   await page.locator('button[type="submit"]').click();
   await page.locator('input[name="password"]').fill("browser-test-password");
-  await page.getByRole("button", { name: "Initialize Session" }).click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(/\/home$/);
 });
 
@@ -78,8 +78,8 @@ test("email-code login remains accessible and completes the code-entry flow", as
   await page.goto("/login");
   await page.locator('input[name="email"]').fill(email);
   await page.locator('button[type="submit"]').click();
-  await expect(page.getByRole("button", { name: "Forgot Key?" })).toBeVisible();
-  await page.getByRole("button", { name: "Login with Verification Code" }).click();
+  await expect(page.getByRole("button", { name: "Forgot password?" })).toBeVisible();
+  await page.getByRole("button", { name: "Email me a code instead" }).click();
   await page.locator('input[name="code"]').fill("123456");
   await page.getByRole("button", { name: "Verify Code" }).click();
   await expect(page).toHaveURL(/\/home$/);
@@ -97,13 +97,13 @@ test("password recovery remains accessible and accepts a new password after veri
   await page.goto("/login");
   await page.locator('input[name="email"]').fill(email);
   await page.locator('button[type="submit"]').click();
-  await page.getByRole("button", { name: "Forgot Key?" }).click();
+  await page.getByRole("button", { name: "Forgot password?" }).click();
   await page.locator('input[name="code"]').fill("123456");
   await page.getByRole("button", { name: "Verify Code" }).click();
   await page.locator('input[name="newPassword"]').fill("newpass88");
   await page.locator('input[name="confirmPassword"]').fill("newpass88");
-  await page.getByRole("button", { name: "Save & Authenticate" }).click();
-  await expect(page.getByRole("button", { name: "Initialize Session" })).toBeVisible();
+  await page.getByRole("button", { name: "Save password" }).click();
+  await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
 });
 
 test("calendar booking, demo payment and cancellation work together", async ({ page, request }) => {
