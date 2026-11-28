@@ -13,5 +13,6 @@ The following photographs were downloaded from Unsplash under the
 | `expedition.webp` | [Original photograph](https://images.unsplash.com/photo-1441974231531-c6227db76b6e) |
 | `orbit.webp` | [Original photograph](https://images.unsplash.com/photo-1446776811953-b23d57bd21aa) |
 
-The home-page artwork was supplied with this project. The location map is
-provided by OpenStreetMap, with attribution inside the map.
+The home, catalogue and authentication artwork was supplied with this project.
+The location section embeds Google Maps and links visitors to the corresponding
+Google Maps search result.
