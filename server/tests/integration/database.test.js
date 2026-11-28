@@ -358,7 +358,7 @@ test("GraphQL API supports rooms and auth while denying admin queries", async ()
   server = await createApp();
   const rooms = await server.apollo.executeOperation({ query: "{ getAllEscapeRooms { id theme gallery averageRating reviews { user { firstName } } } }" }, { contextValue: { user: null } });
   assert.equal(rooms.body.singleResult.errors, undefined);
-  assert.equal(rooms.body.singleResult.data.getAllEscapeRooms.length, 4);
+  assert.equal(rooms.body.singleResult.data.getAllEscapeRooms.length, 9);
   const denied = await server.apollo.executeOperation({ query: "{ getAllUsers { id email } }" }, { contextValue: context });
   assert.equal(denied.body.singleResult.errors[0].extensions.code, "FORBIDDEN");
   const login = await server.apollo.executeOperation({ query: "mutation { login(email: \"visitor@example.test\", password: \"strong-test-password\") { token user { id } } }" });

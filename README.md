@@ -235,7 +235,7 @@ the shared profile credentials.
 npm run db:setup
 ```
 
-This applies pending SQL migrations and, when `SEED_DEMO=true`, adds four rooms
+This applies pending SQL migrations and, when `SEED_DEMO=true`, adds nine rooms
 and demonstration activity. Seeding is idempotent and preserves existing
 accounts, bookings and passwords.
 
