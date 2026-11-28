@@ -2,7 +2,7 @@ const { randomUUID } = require("node:crypto");
 const { GraphQLError } = require("graphql");
 const sequelize = require("../config/connection");
 const { env } = require("../config/env");
-const { ownedBooking } = require("./bookings");
+const { expireBookings, ownedBooking } = require("./bookings");
 const { UserInputError, ForbiddenError } = require("../utils/errors");
 const { createOrder, getOrder, capturedOrder, capturePayment } = require("../utils/paypal");
 
@@ -20,10 +20,22 @@ async function saveCapture(booking, capture, transaction) {
   );
 }
 
+async function runPaymentTransaction(callback) {
+  await expireBookings(true);
+  try {
+    return await sequelize.transaction(callback);
+  } catch (error) {
+    if (error.message === "This booking can no longer be paid.") {
+      await expireBookings(true);
+    }
+    throw error;
+  }
+}
+
 const paymentMutations = {
   completeDemoPayment: async (_, { booking_id }, context) => {
     if (!env.demoPayments) throw new ForbiddenError("Demo payments are disabled.");
-    return sequelize.transaction(async (transaction) => {
+    return runPaymentTransaction(async (transaction) => {
       const booking = await ownedBooking(booking_id, context, transaction, { payable: true });
       if (booking.payment_status === "completed") return booking;
       return booking.update(
@@ -39,7 +51,7 @@ const paymentMutations = {
   createPayPalOrder: async (_, { booking_id }, context) => {
     if (!env.paypalClientId || !env.paypalClientSecret)
       throw new UserInputError("PayPal Sandbox is temporarily unavailable.");
-    const result = await sequelize.transaction(async (transaction) => {
+    const result = await runPaymentTransaction(async (transaction) => {
       const booking = await ownedBooking(booking_id, context, transaction, { payable: true });
       if (booking.payment_status === "completed") return { alreadyPaid: true };
       if (booking.paypal_order_id) {
@@ -70,7 +82,7 @@ const paymentMutations = {
   capturePayPalOrder: async (_, { orderId, booking_id }, context) => {
     if (!env.paypalClientId || !env.paypalClientSecret)
       throw new UserInputError("PayPal Sandbox is temporarily unavailable.");
-    return sequelize.transaction(async (transaction) => {
+    return runPaymentTransaction(async (transaction) => {
       const booking = await ownedBooking(booking_id, context, transaction, { payable: true });
       if (!booking.paypal_order_id || booking.paypal_order_id !== orderId)
         throw new UserInputError("This PayPal order does not belong to the booking.");

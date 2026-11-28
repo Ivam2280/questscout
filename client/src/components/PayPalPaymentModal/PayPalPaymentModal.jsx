@@ -358,11 +358,11 @@ const PayPalPaymentModal = ({ amount, onClose, bookingId, bookingStatus, onViewD
               {successStage === "details" && (
                 <motion.div key="details" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}>
                   <div style={{ background: "var(--ash)", border: "1px solid var(--fog)", borderRadius: 4, padding: "28px 28px 20px", marginBottom: 28 }}>
-                    <Row label="Booking ID" value={bookingId} />
-                    <Row label="Amount Paid" value={`${amount} UAH`} valueColor="var(--red)" />
-                    <Row label="Gateway" value={bookingData?.getSingleBooking?.payment_method || (isDemo ? "Demo" : "PayPal Sandbox")} />
-                    <Row label="Status" value="COMPLETED" valueColor="#22c55e" />
-                    {bookingDate && <Row label="Date" value={formatDate(bookingDate)} last />}
+                    <Row label="Booking ID:" value={bookingId} />
+                    <Row label="Amount Paid:" value={`${amount} UAH`} valueColor="var(--red)" />
+                    <Row label="Gateway:" value={bookingData?.getSingleBooking?.payment_method || (isDemo ? "Demo" : "PayPal Sandbox")} />
+                    <Row label="Status:" value="COMPLETED" valueColor="#22c55e" />
+                    {bookingDate && <Row label="Date:" value={formatDate(bookingDate)} last />}
                   </div>
                   {onViewDetails && (
                     <button onClick={onViewDetails} className="pm-btn-primary">
@@ -376,12 +376,12 @@ const PayPalPaymentModal = ({ amount, onClose, bookingId, bookingStatus, onViewD
                 <motion.div key="checkout" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}>
                   <div style={{ background: "var(--ash)", border: "1px solid var(--fog)", borderRadius: 4, padding: 28, marginBottom: 28 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 20 }}>
-                      <span className="pm-condensed" style={{ color: "var(--pale)", fontSize: 18, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em" }}>Booking ID</span>
+                      <span className="pm-condensed" style={{ color: "var(--pale)", fontSize: 18, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em" }}>Booking ID:</span>
                       <span style={{ color: "var(--white)", fontFamily: "monospace", fontSize: 18 }}>{bookingId}</span>
                     </div>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", borderTop: "1px solid var(--fog)", paddingTop: 20 }}>
                       <div>
-                        <span className="pm-condensed" style={{ display: "block", color: "var(--pale)", fontSize: 18, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 6 }}>Total Due</span>
+                        <span className="pm-condensed" style={{ display: "block", color: "var(--pale)", fontSize: 18, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 6 }}>Total Due:</span>
                         <span style={{ display: "block", fontSize: 15, color: "var(--slate)" }}>{isDemo ? "Portfolio demo · no money is charged" : `Sandbox rate: 1 USD ≈ ${features.paypalRate} UAH`}</span>
                       </div>
                       <div style={{ textAlign: "right" }}>

@@ -10,7 +10,10 @@ let lastExpiration = 0;
 let expirationTask;
 
 async function expireBookings(force = false) {
-  if (expirationTask) return expirationTask;
+  if (expirationTask) {
+    await expirationTask;
+    return force ? expireBookings(true) : undefined;
+  }
   if (!force && Date.now() - lastExpiration < 30000) return;
   expirationTask = sequelize.query(`
     UPDATE bookings b
@@ -57,8 +60,25 @@ async function ownedBooking(id, context, transaction, { payable = false } = {}) 
   const booking = await Booking.findByPk(id, { transaction, ...(transaction ? { lock: transaction.LOCK.UPDATE } : {}) });
   if (!booking) throw new UserInputError("Booking not found.");
   if (booking.user_id !== user.id && !user.isAdmin) throw new ForbiddenError();
-  if (payable && (booking.status !== "active" || localDate(booking.date, booking.time) <= DateTime.now())) {
-    throw new UserInputError("This booking can no longer be paid.");
+  if (payable) {
+    const room = await EscapeRoom.findByPk(booking.escape_room_id, {
+      attributes: ["duration"],
+      transaction,
+    });
+    const hasEnded = !room || localDate(booking.date, booking.time)
+      .plus({ minutes: room.duration })
+      <= DateTime.now();
+
+    if (booking.status !== "active" || hasEnded) {
+      if (booking.status === "active" && hasEnded) {
+        const paid = booking.payment_status === "completed";
+        await booking.update({
+          status: paid ? "completed" : "cancelled",
+          payment_status: paid ? "completed" : "cancelled",
+        }, { transaction });
+      }
+      throw new UserInputError("This booking can no longer be paid.");
+    }
   }
   return booking;
 }

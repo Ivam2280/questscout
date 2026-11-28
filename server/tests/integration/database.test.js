@@ -157,6 +157,50 @@ test("demo payment uses the stored amount, checks ownership and is idempotent", 
   assert.equal(paid.payment_method, "Demo");
   assert.equal(paid.transaction_id, repeated.transaction_id);
 });
+test("payment remains available until the quest ends", async () => {
+  const now = DateTime.now().setZone("Europe/Kyiv");
+  const startedAt = now.minus({ minutes: Math.max(1, room.duration - 5) });
+  const booking = await Booking.create({
+    user_id: user.id,
+    escape_room_id: room.id,
+    numberOfPlayers: 2,
+    date: startedAt.toISODate(),
+    time: startedAt.toFormat("HH:mm:ss"),
+    payment_amount: room.price * 2,
+    payment_status: "pending",
+    status: "active",
+  });
+
+  const paid = await paymentMutations.completeDemoPayment(null, { booking_id: booking.id }, context);
+  assert.equal(paid.payment_status, "completed");
+  assert.equal(paid.status, "active");
+});
+test("an unpaid booking is cancelled when its quest has ended", async () => {
+  const now = DateTime.now().setZone("Europe/Kyiv");
+  const endedAt = now.minus({ minutes: room.duration + 5 });
+  const booking = await Booking.create({
+    user_id: user.id,
+    escape_room_id: room.id,
+    numberOfPlayers: 2,
+    date: endedAt.toISODate(),
+    time: endedAt.toFormat("HH:mm:ss"),
+    payment_amount: room.price * 2,
+    payment_status: "pending",
+    status: "active",
+  });
+
+  await assert.rejects(
+    paymentMutations.completeDemoPayment(null, { booking_id: booking.id }, context),
+    /can no longer be paid/,
+  );
+  await booking.reload();
+  assert.equal(booking.status, "cancelled");
+  assert.equal(booking.payment_status, "cancelled");
+
+  const { Query } = require("../../schemas/resolvers");
+  const history = await Query.getCompletedBookings(null, {}, context);
+  assert.ok(history.some((item) => item.id === booking.id && item.status === "cancelled"));
+});
 test("cancelled slots can be booked again", async () => {
   const input = { escape_room_id: room.id, numberOfPlayers: 2, date: tomorrow(), time: "12:00:00" };
   const first = await createBooking(input, context);

@@ -3,7 +3,7 @@ const sequelize = require("../config/connection");
 const { User, EscapeRoom, Booking, Review } = require("../models");
 const { authMutations, normalizeEmail, isDemoUser } = require("../services/auth");
 const { paymentMutations } = require("../services/payments");
-const { availableSlots, createBooking, requireUser, ownedBooking } = require("../services/bookings");
+const { expireBookings, availableSlots, createBooking, requireUser, ownedBooking } = require("../services/bookings");
 const { validateRoom } = require("../services/rooms");
 const { refundPayment } = require("../utils/paypal");
 const { ForbiddenError, UserInputError } = require("../utils/errors");
@@ -35,10 +35,26 @@ const resolvers = {
     },
     availableSlots: (_, args) => availableSlots(args),
     me: (_, args, context) => User.findByPk(requireUser(context).id),
-    getAllUserBookings: (_, args, context) => Booking.findAll({ where: { user_id: requireUser(context).id, status: "active" }, include: bookingIncludes, order: [["created_at", "DESC"]] }),
-    getCompletedBookings: (_, args, context) => Booking.findAll({ where: { user_id: requireUser(context).id, status: "completed" }, include: bookingIncludes, order: [["date", "DESC"], ["time", "DESC"]] }),
+    getAllUserBookings: async (_, args, context) => {
+      const user = requireUser(context);
+      await expireBookings(true);
+      return Booking.findAll({ where: { user_id: user.id, status: "active" }, include: bookingIncludes, order: [["created_at", "DESC"]] });
+    },
+    getCompletedBookings: async (_, args, context) => {
+      const user = requireUser(context);
+      await expireBookings(true);
+      return Booking.findAll({
+        where: { user_id: user.id, status: { [Op.in]: ["completed", "cancelled"] } },
+        include: bookingIncludes,
+        order: [["date", "DESC"], ["time", "DESC"]],
+      });
+    },
     getSingleBooking: (_, { booking_id }, context) => ownedBooking(booking_id, context),
-    getAllBookings: (_, args, context) => { requireAdmin(context); return Booking.findAll({ include: bookingIncludes, order: [["created_at", "DESC"]] }); },
+    getAllBookings: async (_, args, context) => {
+      requireAdmin(context);
+      await expireBookings(true);
+      return Booking.findAll({ include: bookingIncludes, order: [["created_at", "DESC"]] });
+    },
     getAllUsers: (_, args, context) => { requireAdmin(context); return User.findAll({ order: [["created_at", "DESC"]] }); },
     getAllReviews: (_, args, context) => { requireAdmin(context); return Review.findAll({ include: [User, EscapeRoom], order: [["created_at", "DESC"]] }); },
     getReview: (_, { id }, context) => { requireAdmin(context); return Review.findByPk(id, { include: [User, EscapeRoom] }); },

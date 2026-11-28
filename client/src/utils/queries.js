@@ -130,6 +130,7 @@ export const QUERY_USERBOOKINGS = gql`
       payment_status
       payment_amount
       payment_method
+      status
       created_at
       escaperoom {
         theme
@@ -160,6 +161,7 @@ export const QUERY_COMPLETEDBOOKINGS = gql`
       payment_status
       payment_amount
       payment_method
+      status
       created_at
       escaperoom {
         theme

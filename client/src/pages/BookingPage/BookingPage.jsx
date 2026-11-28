@@ -1,232 +1,62 @@
-import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
 import { useQuery } from "@apollo/client";
-import { motion, AnimatePresence } from "framer-motion";
-import { QUERY_ESCAPEROOM } from "../../utils/queries";
-import BookingFormComponent from "../../components/BookingFormComponent/BookingForm";
-import ScrollToTop from "../../components/ScrollToTopWrapper/ScrollToTopWrapper";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  FaArrowLeft,
+  FaChild,
+  FaClock,
+  FaRegStar,
+  FaSignal,
+  FaStar,
+  FaTheaterMasks,
+  FaUserFriends,
+} from "react-icons/fa";
+import { Link, useParams } from "react-router-dom";
+import BookingCalendar from "../../components/BookingCalendar/BookingCalendar";
 import BookingConfirmationComponent from "../../components/BookingConfirmationComponent/BookingConfirmationComponent";
+import BookingFormComponent from "../../components/BookingFormComponent/BookingForm";
 import ReviewForm from "../../components/ReviewForm/ReviewForm";
 import ReviewList from "../../components/ReviewList/ReviewList";
-import BookingCalendar from "../../components/BookingCalendar/BookingCalendar";
+import ScrollToTop from "../../components/ScrollToTopWrapper/ScrollToTopWrapper";
 import SnackBar from "../../components/SnackBarComponent/SnackBar";
-import {
-  FaTheaterMasks,
-  FaTrophy,
-  FaUserFriends,
-  FaMoneyBillWave,
-  FaClock,
-  FaChild,
-  FaStar,
-  FaStarHalfAlt,
-  FaRegStar,
-} from "react-icons/fa";
+import { QUERY_ESCAPEROOM } from "../../utils/queries";
+import "./BookingPage.css";
 
-const GlobalStyles = () => (
-  <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=DM+Sans:wght@400;500;600&display=swap');
-
-    :root {
-      --red: #c0392b;
-      --red-hi: #e74c3c;
-      --ink: #050505;
-      --smoke: #111113;
-      --ash: #1c1c1f;
-      --fog: #2a2a2f;
-      --slate: #a3a3b0;
-      --pale: #e2e2ea;
-      --white: #f5f5fa;
-      --glass: rgba(255, 255, 255, 0.05);
-      --border: rgba(255, 255, 255, 0.16);
-      --border-light: rgba(255, 255, 255, 0.2);
-      --focus-bg: rgba(192, 57, 43, 0.06);
-    }
-
-    .qs-page {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--ink);
-      color: var(--white);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-      font-size: 16px;
-      font-weight: 400;
-    }
-
-    .qs-display {
-      font-family: 'Bebas Neue', cursive;
-      letter-spacing: 0.04em;
-    }
-
-    .qs-condensed {
-      font-family: 'Barlow Condensed', sans-serif;
-    }
-
-    .qs-page::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.03;
-    }
-
-    .text-label {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--slate);
-    }
-
-    .text-value {
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--white);
-    }
-
-    .text-description {
-      font-size: 20px;
-      line-height: 1.75;
-      color: var(--pale);
-      font-weight: 400;
-    }
-
-    @media (min-width: 768px) {
-      .text-description {
-        font-size: 22px;
-        line-height: 1.8;
-      }
-    }
-
-    .custom-scrollbar::-webkit-scrollbar {
-      height: 6px;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #0c0c0e;
-      border-radius: 4px;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #3e3e45;
-      border-radius: 4px;
-    }
-
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: #52525a;
-    }
-
-    .stat-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      transition: all 0.2s ease;
-    }
-
-    .stat-card:hover {
-      border-color: var(--red);
-      background: rgba(192, 57, 43, 0.06);
-    }
-
-    .stat-icon {
-      color: var(--red-hi);
-      font-size: 28px;
-      flex-shrink: 0;
-    }
-
-    .gallery-thumb {
-      width: 96px;
-      height: 64px;
-      flex-shrink: 0;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 2px solid var(--border);
-      transition: all 0.2s ease;
-      opacity: 0.7;
-    }
-
-    .gallery-thumb:hover {
-      opacity: 1;
-      border-color: var(--border-light);
-    }
-
-    .gallery-thumb.active {
-      opacity: 1;
-      border-color: var(--red);
-    }
-
-    .gallery-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .description-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2.5rem 3rem;
-    }
-
-    @media (min-width: 768px) {
-      .description-card {
-        padding: 3rem 4rem;
-      }
-    }
-  `}</style>
-);
-
-const RedStarRating = ({ rating = 0, maxStars = 5, size = 20 }) => {
-  const fullStars = Math.floor(rating);
-  const hasHalfStar = rating % 1 >= 0.5;
-  const emptyStars = maxStars - fullStars - (hasHalfStar ? 1 : 0);
-
-  return (
-    <div style={{ display: "flex", gap: "3px", alignItems: "center" }}>
-      {[...Array(fullStars)].map((_, i) => (
-        <FaStar
-          key={`full-${i}`}
-          style={{ color: "#e74c3c", fontSize: `${size}px` }}
-        />
-      ))}
-      {hasHalfStar && (
-        <FaStarHalfAlt
-          key="half"
-          style={{ color: "#e74c3c", fontSize: `${size}px` }}
-        />
-      )}
-      {[...Array(emptyStars)].map((_, i) => (
-        <FaRegStar
-          key={`empty-${i}`}
-          style={{ color: "rgba(255,255,255,0.28)", fontSize: `${size}px` }}
-        />
-      ))}
-      {rating > 0 && (
-        <span
-          style={{
-            marginLeft: "8px",
-            fontSize: "16px",
-            fontWeight: 600,
-            color: "#f5f5fa",
-          }}
-        >
-          ({rating.toFixed(1)})
-        </span>
-      )}
-    </div>
-  );
+const pageMotion = {
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.45 } },
+  exit: { opacity: 0, y: -14, transition: { duration: 0.25 } },
 };
 
-const BookingPage = () => {
-  const { roomId } = useParams();
-  const roomID = parseInt(roomId, 10);
+function RoomLoadingState() {
+  return (
+    <main className="booking-page">
+      <div className="booking-shell booking-state" role="status">
+        <span className="booking-state__spinner" aria-hidden="true" />
+        <h1>Loading room details</h1>
+        <p>We are preparing the available dates and booking information.</p>
+      </div>
+    </main>
+  );
+}
 
+function RoomErrorState({ message }) {
+  return (
+    <main className="booking-page">
+      <div className="booking-shell booking-state">
+        <h1>We could not load this room</h1>
+        <p>{message || "Please return to the catalog and try another room."}</p>
+        <Link className="booking-state__link" to="/escaperooms">
+          <FaArrowLeft aria-hidden="true" /> Back to all rooms
+        </Link>
+      </div>
+    </main>
+  );
+}
+
+function BookingPage() {
+  const { roomId } = useParams();
+  const roomID = Number.parseInt(roomId, 10);
   const [confirmationPage, setConfirmationPage] = useState(false);
   const [formData, setFormData] = useState({
     escape_room_id: roomID,
@@ -234,254 +64,215 @@ const BookingPage = () => {
     date: "",
     time: "",
   });
-
   const [activeImage, setActiveImage] = useState("");
   const [showReviewSuccess, setShowReviewSuccess] = useState(false);
 
-  const { data, refetch } = useQuery(QUERY_ESCAPEROOM, {
+  const { data, error, loading, refetch } = useQuery(QUERY_ESCAPEROOM, {
     variables: { id: roomID },
+    skip: !Number.isInteger(roomID),
   });
-  const escapeRoom = data?.getEscapeRoom || {};
+  const escapeRoom = data?.getEscapeRoom;
 
   useEffect(() => {
-    if (escapeRoom.playersMin) {
-      setFormData((prev) => ({
-        ...prev,
-        numberOfPlayers: escapeRoom.playersMin,
-      }));
-    }
-    if (escapeRoom.image_url) {
-      setActiveImage(escapeRoom.image_url);
-    }
-  }, [escapeRoom]);
+    if (!escapeRoom) return;
 
-  const handleSlotSelect = (slot) => {
-    setFormData({ ...formData, date: slot.date, time: slot.time });
-  };
+    setFormData((current) => ({
+      ...current,
+      escape_room_id: roomID,
+      numberOfPlayers: escapeRoom.playersMin || 1,
+    }));
+    setActiveImage(escapeRoom.image_url || "");
+  }, [escapeRoom, roomID]);
+
+  const handleSlotSelect = useCallback(({ date, time }) => {
+    setFormData((current) => ({ ...current, date: date || "", time: time || "" }));
+  }, []);
 
   const handleReviewSuccess = () => {
     setShowReviewSuccess(true);
-    setTimeout(() => setShowReviewSuccess(false), 3000);
+    window.setTimeout(() => setShowReviewSuccess(false), 3000);
   };
 
-  const pageTransition = {
-    initial: { opacity: 0, y: 20 },
-    animate: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-    },
-    exit: { opacity: 0, y: -20, transition: { duration: 0.4 } },
+  const handleReserveClick = (event) => {
+    event.preventDefault();
+    document.getElementById("reserve-room")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
+
+  if (loading) return <RoomLoadingState />;
+  if (error || !escapeRoom) return <RoomErrorState message={error?.message} />;
+
+  const images = [escapeRoom.image_url, ...(escapeRoom.gallery || [])].filter(Boolean);
+  const reviews = escapeRoom.reviews || [];
+  const facts = [
+    { label: "Duration", value: `${escapeRoom.duration} min`, icon: <FaClock /> },
+    {
+      label: "Group size",
+      value: `${escapeRoom.playersMin}–${escapeRoom.playersMax} players`,
+      icon: <FaUserFriends />,
+    },
+    { label: "Age", value: escapeRoom.ageGroup, icon: <FaChild /> },
+  ];
 
   return (
-    <>
-      <GlobalStyles />
-      <div className="qs-page py-12 px-6 lg:px-12 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <AnimatePresence mode="wait">
-            {!confirmationPage ? (
-              <motion.div
-                key="booking"
-                variants={pageTransition}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="flex flex-col gap-16"
-              >
-                <div className="flex flex-col lg:flex-row gap-10 items-stretch">
-                  <div className="lg:w-1/2 flex flex-col gap-4">
-                    <div className="relative rounded-lg overflow-hidden border border-[var(--border)] shadow-2xl h-[400px]">
-                      <img
+    <main className="booking-page">
+      <div className="booking-shell">
+        <>
+          {!confirmationPage ? (
+            <motion.div key="booking" {...pageMotion}>
+              <Link className="booking-back-link" to="/escaperooms">
+                <FaArrowLeft aria-hidden="true" /> All rooms
+              </Link>
+
+              <section className="room-overview" aria-labelledby="room-title">
+                <div className="room-gallery">
+                  <div className="room-gallery__main">
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={activeImage}
                         src={activeImage || escapeRoom.image_url}
                         alt={escapeRoom.theme}
-                        className="absolute inset-0 w-full h-full object-cover"
-                        style={{ filter: "grayscale(15%)" }}
+                        initial={{ opacity: 0.45 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0.45 }}
+                        transition={{ duration: 0.25 }}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[var(--ink)] via-transparent to-transparent opacity-70 pointer-events-none" />
-                    </div>
-
-                    {escapeRoom.gallery && escapeRoom.gallery.length > 0 && (
-                      <div className="flex gap-3 overflow-x-auto pb-2 custom-scrollbar">
-                        <button
-                          onClick={() => setActiveImage(escapeRoom.image_url)}
-                          className={`gallery-thumb ${
-                            activeImage === escapeRoom.image_url ? "active" : ""
-                          }`}
-                        >
-                          <img src={escapeRoom.image_url} alt="Main Cover" />
-                        </button>
-                        {escapeRoom.gallery.map((img, i) => (
-                          <button
-                            key={i}
-                            onClick={() => setActiveImage(img)}
-                            className={`gallery-thumb ${
-                              activeImage === img ? "active" : ""
-                            }`}
-                          >
-                            <img src={img} alt={`Gallery ${i}`} />
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                    </AnimatePresence>
                   </div>
 
-                  <div className="lg:w-1/2 flex flex-col gap-6">
-                    <div>
-                      <h1 className="qs-display text-5xl md:text-6xl text-[var(--white)] uppercase leading-none mb-3">
-                        {escapeRoom.theme}
-                      </h1>
-                      <div className="flex items-center gap-4 border-b border-[var(--border)] pb-4">
-                        <span className="qs-condensed text-xl font-semibold text-[var(--slate)] tracking-widest uppercase">
-                          Mission Overview
-                        </span>
-                        <RedStarRating
-                          rating={escapeRoom.averageRating || 0}
-                          size={22}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4 flex-grow content-start">
-                      {[
-                        {
-                          icon: <FaTheaterMasks />,
-                          label: "Genre",
-                          value: escapeRoom.genre,
-                        },
-                        {
-                          icon: <FaTrophy />,
-                          label: "Difficulty",
-                          value: escapeRoom.difficulty,
-                        },
-                        {
-                          icon: <FaChild />,
-                          label: "Age Group",
-                          value: escapeRoom.ageGroup,
-                        },
-                        {
-                          icon: <FaClock />,
-                          label: "Duration",
-                          value: `${escapeRoom.duration} min`,
-                        },
-                        {
-                          icon: <FaUserFriends />,
-                          label: "Squad Size",
-                          value: `${escapeRoom.playersMin}-${escapeRoom.playersMax}`,
-                        },
-                        {
-                          icon: <FaMoneyBillWave />,
-                          label: "Fee / Agent",
-                          value: `${escapeRoom.price} UAH`,
-                        },
-                      ].map((stat, idx) => (
-                        <div key={idx} className="stat-card">
-                          <div className="stat-icon">{stat.icon}</div>
-                          <div>
-                            <p className="text-label">{stat.label}</p>
-                            <p className="text-value">{stat.value}</p>
-                          </div>
-                        </div>
+                  {images.length > 1 && (
+                    <div className="room-gallery__thumbs" aria-label="Room gallery">
+                      {images.map((image, index) => (
+                        <button
+                          type="button"
+                          key={`${image}-${index}`}
+                          className={activeImage === image ? "is-active" : ""}
+                          onClick={() => setActiveImage(image)}
+                          aria-label={`View image ${index + 1}`}
+                          aria-pressed={activeImage === image}
+                        >
+                          <img src={image} alt="" />
+                        </button>
                       ))}
                     </div>
-                  </div>
+                  )}
                 </div>
 
-                <div className="w-full mt-2">
-                  <div className="flex items-center gap-4 mb-8">
-                    <h2 className="qs-display text-4xl text-[var(--white)] uppercase tracking-widest">
-                      Mission{" "}
-                      <span className="text-[var(--red-hi)]">Briefing</span>
-                    </h2>
-                    <div className="flex-1 h-px bg-gradient-to-r from-[var(--border)] to-transparent" />
-                  </div>
-
-                  <div className="description-card relative w-full shadow-lg">
-                    <div className="relative z-10 max-w-5xl">
-                      <p className="text-description whitespace-pre-wrap break-words">
-                        {escapeRoom.description}
-                      </p>
+                <div className="room-overview__content">
+                  <h1 id="room-title">{escapeRoom.theme}</h1>
+                  <div className="room-overview__meta">
+                    <div
+                      className="room-overview__rating"
+                      aria-label={`${Number(escapeRoom.averageRating || 0).toFixed(1)} out of 5 stars`}
+                    >
+                      <div className="room-overview__rating-stars" aria-hidden="true">
+                        {Array.from({ length: 5 }, (_, index) =>
+                          index < Math.round(Number(escapeRoom.averageRating || 0))
+                            ? <FaStar key={index} />
+                            : <FaRegStar key={index} />,
+                        )}
+                      </div>
+                      <strong>
+                        {Number(escapeRoom.averageRating || 0) > 0
+                          ? Number(escapeRoom.averageRating).toFixed(1)
+                          : "New"}
+                      </strong>
+                    </div>
+                    <div className="room-traits" aria-label="Room genre and difficulty">
+                      <span>
+                        <FaTheaterMasks aria-hidden="true" />
+                        {escapeRoom.genre}
+                      </span>
+                      <span>
+                        <FaSignal aria-hidden="true" />
+                        {escapeRoom.difficulty}
+                      </span>
                     </div>
                   </div>
-                </div>
+                  <p className="room-overview__description">{escapeRoom.description}</p>
 
-                <div className="scroll-mt-12" id="booking-section">
-                  <div className="flex items-center gap-4 mb-8">
-                    <h2 className="qs-display text-4xl text-[var(--white)] uppercase tracking-widest">
-                      Schedule{" "}
-                      <span className="text-[var(--red-hi)]">Deployment</span>
-                    </h2>
-                    <div className="flex-1 h-px bg-gradient-to-r from-[var(--border)] to-transparent" />
+                  <div className="room-facts">
+                    {facts.map((fact) => (
+                      <div key={fact.label}>
+                        <span className="room-facts__icon" aria-hidden="true">
+                          {fact.icon}
+                        </span>
+                        <strong>{fact.value}</strong>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="grid lg:grid-cols-[1fr_400px] gap-8 items-stretch">
-                    <BookingCalendar
-                      escapeRoomId={roomID}
-                      duration={escapeRoom.duration}
-                      onSelectSlot={handleSlotSelect}
-                    />
-                    <BookingFormComponent
-                      formData={formData}
-                      setFormData={setFormData}
-                      setConfirmationPage={setConfirmationPage}
-                      escapeRoom={escapeRoom}
-                    />
+                  <div className="room-price">
+                    <span>Price per player:</span>
+                    <strong>{escapeRoom.price} UAH</strong>
                   </div>
+
+                  <a
+                    className="room-overview__cta"
+                    href="#reserve-room"
+                    onClick={handleReserveClick}
+                  >
+                    Choose a time
+                  </a>
                 </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="confirmation"
-                variants={pageTransition}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-              >
-                <BookingConfirmationComponent
-                  bookingDetails={{
-                    id:
-                      typeof confirmationPage === "number"
-                        ? confirmationPage
-                        : "PENDING",
-                    escapeRoomTheme: escapeRoom.theme,
-                    escapeRoomImage: escapeRoom.image_url,
-                    description: escapeRoom.description,
-                    numberOfPlayers: formData.numberOfPlayers,
-                    price: escapeRoom.price,
-                    date: formData.date,
-                    time: formData.time,
-                  }}
-                  setConfirmationPage={setConfirmationPage}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
+              </section>
 
-          {!confirmationPage && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="mt-20 border-t border-[var(--border)] pt-16 w-full"
-            >
-              <div className="flex items-center gap-4 mb-8">
-                <h2 className="qs-display text-4xl text-[var(--white)] uppercase tracking-widest">
-                  Field <span className="text-[var(--red-hi)]">Reports</span>
-                </h2>
-                <div className="flex-1 h-px bg-gradient-to-r from-[var(--border)] to-transparent" />
-              </div>
+              <section className="reserve-section" id="reserve-room" aria-labelledby="reserve-title">
+                <header className="booking-section-heading booking-section-heading--compact">
+                  <div>
+                    <h2 id="reserve-title">Date and time</h2>
+                  </div>
+                </header>
 
-              <div className="flex flex-col gap-12 items-start w-full">
-                <ReviewForm
-                  escapeRoomId={roomID}
-                  refetch={refetch}
-                  onSuccess={handleReviewSuccess}
-                />
-                <ReviewList reviews={escapeRoom.reviews} />
-              </div>
+                <div className="reserve-layout">
+                  <BookingCalendar
+                    escapeRoomId={roomID}
+                    duration={escapeRoom.duration}
+                    onSelectSlot={handleSlotSelect}
+                  />
+                  <BookingFormComponent
+                    formData={formData}
+                    setFormData={setFormData}
+                    setConfirmationPage={setConfirmationPage}
+                    escapeRoom={escapeRoom}
+                  />
+                </div>
+              </section>
+
+              <section className="booking-reviews" aria-labelledby="reviews-title">
+                <header className="booking-section-heading booking-section-heading--reviews booking-section-heading--compact">
+                  <div>
+                    <h2 id="reviews-title">Reviews</h2>
+                  </div>
+                </header>
+                <div className="booking-reviews__layout">
+                  <ReviewList reviews={reviews} />
+                  <ReviewForm
+                    escapeRoomId={roomID}
+                    refetch={refetch}
+                    onSuccess={handleReviewSuccess}
+                  />
+                </div>
+              </section>
             </motion.div>
+          ) : (
+            <div key="confirmation">
+              <BookingConfirmationComponent
+                bookingDetails={{
+                  id: typeof confirmationPage === "number" ? confirmationPage : "PENDING",
+                  escapeRoomTheme: escapeRoom.theme,
+                  escapeRoomImage: escapeRoom.image_url,
+                  numberOfPlayers: formData.numberOfPlayers,
+                  price: escapeRoom.price,
+                  date: formData.date,
+                  time: formData.time,
+                }}
+              />
+            </div>
           )}
-        </div>
+        </>
       </div>
 
       <AnimatePresence>
@@ -490,14 +281,14 @@ const BookingPage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-6 right-6 z-50"
+            className="booking-toast"
           >
-            <SnackBar message="Report submitted successfully!" />
+            <SnackBar message="Your review has been published." />
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </main>
   );
-};
+}
 
 export default ScrollToTop(BookingPage);
