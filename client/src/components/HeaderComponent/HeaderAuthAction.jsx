@@ -1,56 +1,51 @@
-import LoginIcon from "@mui/icons-material/Login";
-import LogoutIcon from "@mui/icons-material/Logout";
+import { ChevronDown, LayoutDashboard, LogOut, Settings, UserRound } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export default function HeaderAuthAction({ isLoggedIn, onLogout, onNavigate, isMobile = false, linkRef }) {
-  const commonStyle = {
-    display: "flex",
-    width: isMobile ? "100%" : "auto",
-    alignItems: "center",
-    gap: 8,
-    padding: isMobile ? "12px 16px" : "8px 16px",
-    borderRadius: isMobile ? 8 : 6,
-    fontFamily: "Barlow, 'DM Sans', sans-serif",
-    fontSize: 14,
-    fontWeight: 600,
-    letterSpacing: "0.04em",
-    textTransform: "uppercase",
-    cursor: "pointer",
-  };
-
-  if (isLoggedIn) {
+export default function HeaderAuthAction({ isLoggedIn, profile, isOpen, onToggle, onLogout }) {
+  if (!isLoggedIn) {
     return (
-      <button
-        type="button"
-        onClick={onLogout}
-        style={{
-          ...commonStyle,
-          border: "1px solid rgba(192,57,43,0.4)",
-          color: "#c0392b",
-          background: "transparent",
-        }}
-      >
-        <LogoutIcon sx={{ fontSize: 16 }} />
-        <span>Logout</span>
-      </button>
+      <Link className="header-sign-in" to="/login">
+        <UserRound aria-hidden="true" />
+        <span>Sign in</span>
+      </Link>
     );
   }
 
+  const accountName = profile.firstName?.trim() || (profile.isAdmin ? "Admin" : "Account");
+
   return (
-    <Link
-      ref={linkRef}
-      to="/login"
-      onClick={onNavigate}
-      style={{
-        ...commonStyle,
-        border: "1px solid rgba(192,57,43,0.5)",
-        color: "#fff",
-        background: "rgba(192,57,43,0.18)",
-        textDecoration: "none",
-      }}
-    >
-      <LoginIcon sx={{ fontSize: 16 }} />
-      <span>Login</span>
-    </Link>
+    <div className="header-account">
+      <button
+        type="button"
+        className={`header-account-trigger${isOpen ? " is-open" : ""}`}
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
+      >
+        <UserRound aria-hidden="true" />
+        <span>{accountName}</span>
+        <ChevronDown className="header-account-chevron" aria-hidden="true" />
+      </button>
+
+      {isOpen ? (
+        <div className="header-account-menu" role="menu">
+          {profile.isAdmin ? (
+            <Link to="/admin" role="menuitem">
+              <LayoutDashboard aria-hidden="true" />
+              Admin panel
+            </Link>
+          ) : (
+            <Link to="/myaccount" role="menuitem">
+              <Settings aria-hidden="true" />
+              Account settings
+            </Link>
+          )}
+          <button type="button" onClick={onLogout} role="menuitem">
+            <LogOut aria-hidden="true" />
+            Sign out
+          </button>
+        </div>
+      ) : null}
+    </div>
   );
 }

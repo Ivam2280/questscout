@@ -5,13 +5,13 @@ import "./Footer.css";
 
 const EXPLORE_LINKS = [
   { to: "/escaperooms", label: "Quest Rooms" },
-  { to: "/howtobook", label: "How to Book" },
-  { to: "/rules", label: "Rules" },
+  { to: "/aboutus", label: "About Us" },
+  { to: "/#how-it-works", label: "How It Works" },
+  { to: "/#before-you-book", label: "Before You Book" },
 ];
 
 const ACCOUNT_LINKS = [
   { to: "/mybookings", label: "My Bookings" },
-  { to: "/booking-history", label: "History" },
   { to: "/myaccount", label: "Profile" },
 ];
 

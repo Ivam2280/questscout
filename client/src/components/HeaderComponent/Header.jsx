@@ -1,53 +1,61 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Auth from "../../utils/auth";
+import QuestScoutLogo from "../branding/QuestScoutLogo";
 import HeaderAuthAction from "./HeaderAuthAction";
 import HeaderNavItem from "./HeaderNavItem";
 import MobileMenu from "./MobileMenu";
-import QuestScoutLogo from "../branding/QuestScoutLogo";
 import "./Header.css";
 
-const PUBLIC_LINKS = [{ to: "/escaperooms", label: "Quest Rooms" }];
-const USER_LINKS = [
-  { to: "/mybookings", label: "Bookings" },
-  { to: "/booking-history", label: "History" },
-  { to: "/myaccount", label: "Account" },
-];
-const INFO_LINKS = [
-  { to: "/rules", label: "Rules" },
-  { to: "/howtobook", label: "How to Book" },
+const PUBLIC_LINKS = [
+  { key: "rooms", to: "/escaperooms", label: "Quest Rooms" },
+  { key: "bookings", to: "/mybookings", label: "My Bookings" },
+  { key: "about", to: "/aboutus", label: "About Us" },
 ];
 
 export default function Header() {
+  const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [indicator, setIndicator] = useState({ opacity: 0, width: 0, height: 0, transform: "translate(0, 0)" });
-  const { pathname } = useLocation();
-  const navListRef = useRef(null);
-  const linksRef = useRef({});
+  const [indicator, setIndicator] = useState({ opacity: 0, width: 0, transform: "translateX(0)" });
+  const accountRef = useRef(null);
+  const navRef = useRef(null);
+  const navLinksRef = useRef({});
   const isLoggedIn = Auth.loggedIn();
-  const links = [...PUBLIC_LINKS, ...(isLoggedIn ? USER_LINKS : []), ...INFO_LINKS];
+  const profile = isLoggedIn ? Auth.getProfile()?.data || {} : {};
+  const isLinkActive = useCallback((link) => {
+    if (link.key === "rooms") {
+      return location.pathname === "/escaperooms" || location.pathname.startsWith("/booking/");
+    }
+    if (link.key === "about") return location.pathname === "/aboutus";
+    if (link.key === "bookings") {
+      return location.pathname === "/mybookings" || location.pathname === "/booking-history";
+    }
+    return false;
+  }, [location.pathname]);
 
   const updateIndicator = useCallback(() => {
-    const activeLink = linksRef.current[pathname];
-    const container = navListRef.current;
-    if (!activeLink || !container) {
+    const activeLink = PUBLIC_LINKS.find(isLinkActive);
+    const linkElement = activeLink ? navLinksRef.current[activeLink.key] : null;
+    const navigation = navRef.current;
+
+    if (!linkElement || !navigation) {
       setIndicator((current) => ({ ...current, opacity: 0 }));
       return;
     }
 
-    const linkRect = activeLink.getBoundingClientRect();
-    const containerRect = container.getBoundingClientRect();
+    const linkRect = linkElement.getBoundingClientRect();
+    const navigationRect = navigation.getBoundingClientRect();
     setIndicator({
       opacity: 1,
       width: linkRect.width,
-      height: linkRect.height,
-      transform: `translate(${linkRect.left - containerRect.left}px, ${linkRect.top - containerRect.top}px)`,
+      transform: `translateX(${linkRect.left - navigationRect.left}px)`,
     });
-  }, [pathname]);
+  }, [isLinkActive]);
 
   useEffect(() => {
-    const timer = window.setTimeout(updateIndicator, 50);
+    const timer = window.setTimeout(updateIndicator, 60);
     window.addEventListener("resize", updateIndicator);
     return () => {
       window.clearTimeout(timer);
@@ -56,81 +64,109 @@ export default function Header() {
   }, [updateIndicator]);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 8);
+    };
+
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => setIsMenuOpen(false), [pathname]);
+  useEffect(() => {
+    setIsMenuOpen(false);
+    setIsAccountOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (accountRef.current && !accountRef.current.contains(event.target)) setIsAccountOpen(false);
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+        setIsAccountOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setIsMenuOpen(false);
-    };
-    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isMenuOpen]);
 
   const handleLogout = () => {
     setIsMenuOpen(false);
+    setIsAccountOpen(false);
     Auth.logout();
   };
 
   return (
     <>
       <header className={`site-header${scrolled ? " site-header-scrolled" : ""}`}>
-        <div className="header-desktop-only">
-          <QuestScoutLogo size={46} paddingLeft={0} />
-        </div>
-        <div className="header-mobile-only">
-          <QuestScoutLogo size={38} paddingLeft={0} />
-        </div>
+        <div className="site-header-shell">
+          <div className="header-brand">
+            <QuestScoutLogo size={42} paddingLeft={0} />
+          </div>
 
-        <nav className="header-desktop-nav header-desktop-only" ref={navListRef} aria-label="Primary navigation">
-          <span className="header-active-indicator" style={indicator} aria-hidden="true">
-            <span />
-          </span>
-          <ul className="header-desktop-list">
-            {links.map((link) => (
-              <HeaderNavItem
-                key={link.to}
-                {...link}
-                isActive={pathname === link.to}
-                linkRef={(element) => {
-                  linksRef.current[link.to] = element;
-                }}
+          <nav ref={navRef} className="header-desktop-nav" aria-label="Primary navigation">
+            <span className="header-active-indicator" style={indicator} aria-hidden="true">
+              <span />
+            </span>
+            <ul className="header-desktop-list">
+              {PUBLIC_LINKS.map((link) => (
+                <HeaderNavItem
+                  key={link.key}
+                  {...link}
+                  isActive={isLinkActive(link)}
+                  linkRef={(element) => {
+                    navLinksRef.current[link.key] = element;
+                  }}
+                />
+              ))}
+            </ul>
+          </nav>
+
+          <div className="header-actions" ref={accountRef}>
+            <div className="header-desktop-auth">
+              <HeaderAuthAction
+                isLoggedIn={isLoggedIn}
+                profile={profile}
+                isOpen={isAccountOpen}
+                onToggle={() => setIsAccountOpen((current) => !current)}
+                onLogout={handleLogout}
               />
-            ))}
-            <li className="header-divider" aria-hidden="true" />
-            <li>
-              <HeaderAuthAction isLoggedIn={isLoggedIn} onLogout={handleLogout} />
-            </li>
-          </ul>
-        </nav>
+            </div>
 
-        <button
-          type="button"
-          className="header-menu-button header-mobile-only"
-          onClick={() => setIsMenuOpen(true)}
-          aria-label="Open navigation menu"
-          aria-expanded={isMenuOpen}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+            <button
+              type="button"
+              className="header-menu-button"
+              onClick={() => setIsMenuOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={isMenuOpen}
+            >
+              <span />
+              <span />
+            </button>
+          </div>
+        </div>
       </header>
 
       {isMenuOpen ? (
         <MobileMenu
-          links={links}
-          pathname={pathname}
+          links={PUBLIC_LINKS}
+          isLinkActive={isLinkActive}
           isLoggedIn={isLoggedIn}
+          profile={profile}
           onClose={() => setIsMenuOpen(false)}
           onLogout={handleLogout}
         />
