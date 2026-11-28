@@ -1,0 +1,227 @@
+.home-quests {
+  width: 100%;
+  padding: clamp(40px, 4.2vw, 64px) clamp(28px, 5.5vw, 88px);
+  border-top: 1px solid rgba(225, 74, 59, 0.14);
+  color: #f5f3f1;
+  background: #09090a;
+}
+
+.home-quests-heading {
+  width: min(100%, 1184px);
+  margin: 0 auto clamp(30px, 3.5vw, 48px);
+}
+
+.home-quests-heading h2 {
+  margin: 0;
+  color: #f7f5f2;
+  font-size: clamp(2.4rem, 3.5vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.home-quests-heading h2 span {
+  color: #e14a3b;
+}
+
+.home-quests-mosaic {
+  display: grid;
+  width: min(100%, 1184px);
+  min-height: clamp(528px, 46vw, 720px);
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 0.74fr) minmax(0, 0.9fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 0.88fr);
+  gap: clamp(12px, 1.2vw, 20px);
+  margin: 0 auto;
+}
+
+.home-quests-card {
+  position: relative;
+  display: block;
+  min-height: 224px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  background: #121214;
+  text-decoration: none;
+}
+
+.home-quests-card-1 {
+  grid-row: 1 / 3;
+}
+
+.home-quests-card-2 {
+  grid-column: 2 / 4;
+}
+
+.home-quests-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.76) brightness(0.8);
+  transition: filter 220ms ease, transform 360ms ease;
+}
+
+.home-quests-card-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 30%, rgba(5, 5, 6, 0.28) 58%, rgba(5, 5, 6, 0.96) 100%),
+    linear-gradient(90deg, rgba(5, 5, 6, 0.18), transparent 55%);
+}
+
+.home-quests-card-content {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: clamp(20px, 2.4vw, 38px);
+}
+
+.home-quests-card-content > span {
+  display: block;
+  margin-bottom: 10px;
+  color: #f05a4c;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-quests-card-content h3 {
+  max-width: 720px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.55rem, 2.4vw, 3rem);
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.home-quests-card-3 .home-quests-card-content h3,
+.home-quests-card-4 .home-quests-card-content h3 {
+  font-size: clamp(1.35rem, 1.65vw, 2.05rem);
+}
+
+.home-quests-card:hover img {
+  filter: saturate(1) brightness(0.92);
+  transform: scale(1.025);
+}
+
+.home-quests-card:focus-visible {
+  outline: 2px solid #f05a4c;
+  outline-offset: 4px;
+}
+
+.home-quests-fallback {
+  display: grid;
+  min-height: 360px;
+  place-content: center;
+  padding: 60px 28px;
+  border-top: 1px solid rgba(225, 74, 59, 0.14);
+  color: #f5f3f1;
+  background: #09090a;
+  text-align: center;
+}
+
+.home-quests-fallback h2 {
+  margin: 0;
+  font-size: 3rem;
+  text-transform: uppercase;
+}
+
+.home-quests-fallback p {
+  color: rgba(245, 243, 241, 0.62);
+  font-family: "DM Sans", sans-serif;
+}
+
+.home-quests-fallback a {
+  color: #ef5d50;
+  font-weight: 700;
+}
+
+@media (max-width: 980px) {
+  .home-quests-mosaic {
+    min-height: 752px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1.12fr 0.78fr 0.78fr;
+  }
+
+  .home-quests-card-1 {
+    grid-row: auto;
+    grid-column: 1 / 3;
+  }
+
+  .home-quests-card-2 {
+    grid-column: 1 / 3;
+  }
+
+  .home-quests-card-content h3,
+  .home-quests-card-3 .home-quests-card-content h3,
+  .home-quests-card-4 .home-quests-card-content h3 {
+    font-size: clamp(1.7rem, 4.6vw, 3.25rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .home-quests {
+    padding: 32px 20px 36px;
+  }
+
+  .home-quests-heading {
+    margin-bottom: 22px;
+  }
+
+  .home-quests-heading h2 {
+    font-size: clamp(2rem, 8.4vw, 2.65rem);
+  }
+
+  .home-quests-mosaic {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .home-quests-card {
+    height: 288px;
+    min-height: 288px;
+    flex: 0 0 288px;
+  }
+
+  .home-quests-card img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .home-quests-card-content {
+    padding: 24px;
+  }
+
+  .home-quests-card-content h3,
+  .home-quests-card-3 .home-quests-card-content h3,
+  .home-quests-card-4 .home-quests-card-content h3 {
+    font-size: clamp(1.7rem, 8vw, 2.4rem);
+  }
+}
+
+@media (max-width: 390px) {
+  .home-quests {
+    padding-inline: 16px;
+  }
+
+  .home-quests-card {
+    height: 264px;
+    min-height: 264px;
+    flex-basis: 264px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-quests-card img {
+    transition: none;
+  }
+}

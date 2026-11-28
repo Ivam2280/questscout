@@ -1,63 +1,51 @@
-import { motion } from "framer-motion";
-import GoogleMapComponent from "../../../components/GoogleMapComponent/GoogleMap";
-import HomeSectionHeader from "./HomeSectionHeader";
+import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+
+const MAP_QUERY = "Prospekt Nauky 14, Kharkiv, Ukraine";
+const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
+const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
 
 export default function LocationSection() {
   return (
-    <section className="home-section home-location-section">
-      <div className="home-location-glow" aria-hidden="true" />
-      <div className="home-section-inner home-location-inner">
-        <HomeSectionHeader title="Locate" accent="Base" />
+    <section className="home-location" id="location" aria-labelledby="home-location-title">
+      <div className="home-location-inner">
+        <div className="home-location-content">
+          <h2 id="home-location-title">
+            Find <span>us</span>
+          </h2>
 
-        <motion.div
-          className="home-location-grid"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.35 }}
-        >
-          <div className="home-contact-column">
-            <article className="home-contact-card home-address-card">
-              <p className="home-contact-label qs-condensed">Our Address</p>
-              <p className="home-address-primary">Pr. Nauky, 14</p>
-              <p className="home-address-secondary">
-                Kharkiv, Kharkiv Oblast
+          <address className="home-location-details">
+            <div>
+              <MapPin aria-hidden="true" />
+              <span>
+                Pr. Nauky, 14
                 <br />
-                Ukraine, 61166
-              </p>
-              <a
-                className="home-contact-action"
-                href="https://maps.google.com/?q=пр.+Науки+14+Харків"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Get Directions <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-
-            <div className="home-contact-grid">
-              <article className="home-contact-card">
-                <p className="home-contact-label qs-condensed">Phone Number</p>
-                <a className="home-contact-value" href="tel:+380501234567">
-                  +380 50 123 4567
-                </a>
-              </article>
-              <article className="home-contact-card">
-                <p className="home-contact-label qs-condensed">Email Address</p>
-                <a className="home-contact-value" href="mailto:questscout@gmail.com">
-                  questscout@gmail.com
-                </a>
-              </article>
+                Kharkiv, Kharkiv Oblast, Ukraine
+              </span>
             </div>
-          </div>
+            <a href="tel:+380501234567">
+              <Phone aria-hidden="true" />
+              <span>+380 50 123 4567</span>
+            </a>
+            <a href="mailto:questscout@gmail.com">
+              <Mail aria-hidden="true" />
+              <span>questscout@gmail.com</span>
+            </a>
+          </address>
 
-          <div className="home-map">
-            <div className="home-map-content">
-              <GoogleMapComponent />
-            </div>
-            <div className="home-map-overlay" aria-hidden="true" />
-          </div>
-        </motion.div>
+          <a className="home-location-action" href={MAP_LINK} target="_blank" rel="noreferrer">
+            Open in maps
+            <ExternalLink aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="home-location-map">
+          <iframe
+            title="QuestScout location on Google Maps"
+            src={MAP_EMBED}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
       </div>
     </section>
   );
