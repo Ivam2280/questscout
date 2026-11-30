@@ -58,7 +58,7 @@ function booking(values = {}) {
     numberOfPlayers: 2,
     date: DateTime.now().setZone("Europe/Kyiv").plus({ days: 30 }).toISODate(),
     time: `10:${String(sequence).padStart(2, "0")}:00`,
-    payment_amount: 900,
+    payment_amount: 45,
     payment_status: "pending",
     status: "active",
     ...values,
@@ -79,7 +79,7 @@ function provider(t, handler) {
   });
   return calls;
 }
-function completed(id, amount = "21.95", currency = "USD") {
+function completed(id, amount = "45.00", currency = "USD") {
   return {
     status: "COMPLETED",
     purchase_units: [
@@ -108,7 +108,7 @@ test("PayPal creates a server-priced order bound to the owned booking", async (t
   );
   await record.reload();
   assert.equal(record.paypal_order_id, "NEWORDER");
-  assert.equal(Number(record.paypal_amount), 21.95);
+  assert.equal(Number(record.paypal_amount), 45);
   assert.equal(calls[0].payload.purchase_units[0].custom_id, String(record.id));
   assert.equal(
     calls[0].payload.payment_source.paypal.experience_context.shipping_preference,
@@ -120,7 +120,7 @@ test("PayPal creates a server-priced order bound to the owned booking", async (t
 test("PayPal renews an unapproved or expired order instead of returning it forever", async (t) => {
   for (const expired of [false, true]) {
     const freshId = expired ? "FRESHORDER2" : "FRESHORDER1";
-    const record = await booking({ paypal_order_id: "OLDORDER", paypal_amount: 21.95 });
+    const record = await booking({ paypal_order_id: "OLDORDER", paypal_amount: 45 });
     const calls = provider(t, (request) =>
       request.method === "GET"
         ? expired
@@ -142,7 +142,7 @@ test("PayPal renews an unapproved or expired order instead of returning it forev
 });
 
 test("PayPal never replaces an approved order or creates a second order after a network failure", async (t) => {
-  const record = await booking({ paypal_order_id: "APPROVEDORDER", paypal_amount: 21.95 });
+  const record = await booking({ paypal_order_id: "APPROVEDORDER", paypal_amount: 45 });
   const calls = provider(t, () => reply({ status: "APPROVED" }));
   assert.equal(
     await paymentMutations.createPayPalOrder(null, { booking_id: record.id }, context),
@@ -159,7 +159,7 @@ test("PayPal never replaces an approved order or creates a second order after a 
 });
 
 test("PayPal confirms exactly once and rejects a different user's booking without contacting PayPal", async (t) => {
-  const record = await booking({ paypal_order_id: "OWNEDORDER", paypal_amount: 21.95 });
+  const record = await booking({ paypal_order_id: "OWNEDORDER", paypal_amount: 45 });
   const calls = provider(t, () => reply(completed(record.id), 201));
   await assert.rejects(
     paymentMutations.capturePayPalOrder(
@@ -195,7 +195,7 @@ test("PayPal confirms exactly once and rejects a different user's booking withou
 });
 
 test("PayPal funding failures and incorrect amounts cannot mark the booking paid", async (t) => {
-  const record = await booking({ paypal_order_id: "DECLINEDORDER", paypal_amount: 21.95 });
+  const record = await booking({ paypal_order_id: "DECLINEDORDER", paypal_amount: 45 });
   provider(t, () => reply({ details: [{ issue: "INSTRUMENT_DECLINED" }] }, 422));
   await assert.rejects(
     paymentMutations.capturePayPalOrder(
@@ -209,7 +209,7 @@ test("PayPal funding failures and incorrect amounts cannot mark the booking paid
   t.mock.restoreAll();
   for (const [amount, currency] of [
     ["0.01", "USD"],
-    ["21.95", "EUR"],
+    ["45.00", "EUR"],
   ]) {
     provider(t, () => reply(completed(record.id, amount, currency)));
     await assert.rejects(
@@ -226,7 +226,7 @@ test("PayPal funding failures and incorrect amounts cannot mark the booking paid
 });
 
 test("PayPal reconciles an already captured order before returning an already-paid response", async (t) => {
-  const record = await booking({ paypal_order_id: "CAPTUREDORDER", paypal_amount: 21.95 });
+  const record = await booking({ paypal_order_id: "CAPTUREDORDER", paypal_amount: 45 });
   const calls = provider(t, () => reply(completed(record.id)));
   await assert.rejects(
     paymentMutations.createPayPalOrder(null, { booking_id: record.id }, context),

@@ -2,15 +2,39 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@apollo/client";
 import EscapeRoomCard from "../../components/EscapeRoomCardComponent/EscapeRoomCard";
 import ScrollToTop from "../../components/ScrollToTopWrapper/ScrollToTopWrapper";
-import { QUERY_AllESCAPEROOMS } from "../../utils/queries";
+import { QUERY_ESCAPE_ROOM_CATALOG } from "../../utils/queries";
 import questRoomsHero from "../../assets/quest-rooms-hero.jpg";
 import GenreRail from "./components/GenreRail";
 import "./EscapeRoomsPage.css";
 
+const SKELETON_COUNT = 6;
+const SKELETON_KEYS = Array.from(
+  { length: SKELETON_COUNT },
+  (_, index) => `catalog-skeleton-${index}`,
+);
+
+function CatalogSkeleton() {
+  return (
+    <div className="rooms-catalog__skeleton" aria-hidden="true">
+      <div className="rooms-catalog__skeleton-media" />
+      <div className="rooms-catalog__skeleton-body">
+        <strong />
+        <span />
+        <div />
+      </div>
+    </div>
+  );
+}
+
 function EscapeRoomsPage() {
   const [selectedGenre, setSelectedGenre] = useState("All");
-  const { data, loading } = useQuery(QUERY_AllESCAPEROOMS);
-  const rooms = data?.getAllEscapeRooms ?? [];
+  const { data, loading, error, refetch } = useQuery(
+    QUERY_ESCAPE_ROOM_CATALOG,
+  );
+
+  // Memoized so `rooms` keeps a stable reference between renders
+  // (a bare `?? []` would create a new array every time).
+  const rooms = useMemo(() => data?.getEscapeRoomCatalog ?? [], [data]);
 
   const visibleRooms = useMemo(
     () =>
@@ -19,6 +43,11 @@ function EscapeRoomsPage() {
         : rooms.filter((room) => room.genre === selectedGenre),
     [rooms, selectedGenre],
   );
+
+  const isInitialLoading = loading && rooms.length === 0;
+  const hasError = Boolean(error) && rooms.length === 0;
+  const isEmpty = !loading && !hasError && visibleRooms.length === 0;
+  const showGrid = isInitialLoading || visibleRooms.length > 0;
 
   return (
     <main className="rooms-catalog">
@@ -46,13 +75,32 @@ function EscapeRoomsPage() {
           onSelectGenre={setSelectedGenre}
         />
 
-        <div className="rooms-catalog__grid" aria-busy={loading}>
-          {visibleRooms.map((room) => (
-            <EscapeRoomCard key={room.id} room={room} />
-          ))}
-        </div>
+        {showGrid && (
+          <ul className="rooms-catalog__grid" aria-busy={loading}>
+            {isInitialLoading
+              ? SKELETON_KEYS.map((key) => (
+                  <li className="rooms-catalog__cell" key={key}>
+                    <CatalogSkeleton />
+                  </li>
+                ))
+              : visibleRooms.map((room, index) => (
+                  <li className="rooms-catalog__cell" key={room.id}>
+                    <EscapeRoomCard room={room} priority={index < 3} />
+                  </li>
+                ))}
+          </ul>
+        )}
 
-        {!loading && visibleRooms.length === 0 && (
+        {hasError && (
+          <div className="rooms-catalog__empty" role="alert">
+            <p>We couldn't load the rooms. Check your connection and try again.</p>
+            <button type="button" onClick={() => refetch()}>
+              Try again
+            </button>
+          </div>
+        )}
+
+        {isEmpty && (
           <div className="rooms-catalog__empty">
             <p>
               {rooms.length === 0

@@ -18,6 +18,7 @@ import {
   FaChild
 } from "react-icons/fa";
 import SnackBar from "../../components/SnackBarComponent/SnackBar";
+import { formatCurrency } from "../../utils/currency";
 
 const DEFAULT_FORM_STATE = {
   theme: "",
@@ -347,7 +348,7 @@ const ManageRooms = () => {
                   </div>
                   <div className="flex items-center gap-2 text-base text-[#c0c0ca]">
                     <FaMoneyBillWave size={16} className="text-[#e74c3c] shrink-0" />
-                    <span className="font-medium text-[#e0e0ea]">{room.price} ₴</span>
+                    <span className="font-medium text-[#e0e0ea]">{formatCurrency(room.price)}</span>
                   </div>
                 </div>
 
@@ -401,7 +402,9 @@ const ManageRooms = () => {
                       {room.duration}
                     </td>
                     <td className="px-6 py-4 text-center text-base text-[#e0e0ea] font-medium">
-                      {room.price}
+                      {Number(room.price).toLocaleString("en-US", {
+                        maximumFractionDigits: 2,
+                      })}
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center justify-center gap-2">
@@ -575,7 +578,7 @@ const ManageRooms = () => {
                       <input type="number" name="playersMax" min="1" max="10" required value={formData.playersMax} onChange={handleInputChange} className={`w-full bg-[#050505] border text-[#f0f0f5] text-base rounded-lg px-4 py-2.5 focus:border-[#e74c3c] focus:outline-none placeholder:text-[#6a6a75] ${!formData.playersMax && formError === "Maximum players is required." ? "border-red-500/50" : "border-[#2a2a2f]"}`} placeholder="Max" />
                     </div>
                     <div>
-                      <label className="block text-sm font-bold text-[#b0b0ba] uppercase tracking-wider mb-2">Price</label>
+                      <label className="block text-sm font-bold text-[#b0b0ba] uppercase tracking-wider mb-2">Price (USD)</label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                           <FaMoneyBillWave size={16} className="text-[#e74c3c]" />

@@ -2,6 +2,7 @@ import { useRuntimeConfig } from "../../config";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useMutation, useQuery } from "@apollo/client";
 import { CREATE_PAYPAL_ORDER, CAPTURE_PAYPAL_ORDER, COMPLETE_DEMO_PAYMENT } from "../../utils/mutations";
+import { formatCurrency } from "../../utils/currency";
 import { QUERY_SINGLEBOOKING } from "../../utils/queries";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShieldCheck, X, AlertCircle, CreditCard, ExternalLink } from "lucide-react";
@@ -159,8 +160,6 @@ const PayPalPaymentModal = ({ amount, onClose, bookingId, bookingStatus, onViewD
   });
 
   const bookingDate = bookingData?.getSingleBooking?.date ?? "";
-  const amountUSD   = (amount / features.paypalRate).toFixed(2);
-
   const formatDate = (dateString) => {
     if (!dateString) return "—";
     const d = new Date(dateString);
@@ -359,7 +358,7 @@ const PayPalPaymentModal = ({ amount, onClose, bookingId, bookingStatus, onViewD
                 <motion.div key="details" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}>
                   <div style={{ background: "var(--ash)", border: "1px solid var(--fog)", borderRadius: 4, padding: "28px 28px 20px", marginBottom: 28 }}>
                     <Row label="Booking ID:" value={bookingId} />
-                    <Row label="Amount Paid:" value={`${amount} UAH`} valueColor="var(--red)" />
+                    <Row label="Amount Paid:" value={formatCurrency(amount)} valueColor="var(--red)" />
                     <Row label="Gateway:" value={bookingData?.getSingleBooking?.payment_method || (isDemo ? "Demo" : "PayPal Sandbox")} />
                     <Row label="Status:" value="COMPLETED" valueColor="#22c55e" />
                     {bookingDate && <Row label="Date:" value={formatDate(bookingDate)} last />}
@@ -382,11 +381,10 @@ const PayPalPaymentModal = ({ amount, onClose, bookingId, bookingStatus, onViewD
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", borderTop: "1px solid var(--fog)", paddingTop: 20 }}>
                       <div>
                         <span className="pm-condensed" style={{ display: "block", color: "var(--pale)", fontSize: 18, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 6 }}>Total Due:</span>
-                        <span style={{ display: "block", fontSize: 15, color: "var(--slate)" }}>{isDemo ? "Portfolio demo · no money is charged" : `Sandbox rate: 1 USD ≈ ${features.paypalRate} UAH`}</span>
+                        <span style={{ display: "block", fontSize: 15, color: "var(--slate)" }}>{isDemo ? "Portfolio demo · no money is charged" : "PayPal Sandbox · USD"}</span>
                       </div>
                       <div style={{ textAlign: "right" }}>
-                        <span className="pm-display" style={{ display: "block", fontSize: "2.2rem", color: "var(--red)", lineHeight: 1 }}>{amount} UAH</span>
-                        {!isDemo && <span style={{ display: "block", fontSize: 17, color: "var(--pale)", marginTop: 4 }}>${amountUSD} USD</span>}
+                        <span className="pm-display" style={{ display: "block", fontSize: "2.2rem", color: "var(--red)", lineHeight: 1 }}>{formatCurrency(amount)}</span>
                       </div>
                     </div>
                   </div>

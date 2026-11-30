@@ -10,6 +10,8 @@
     #101012;
 }
 
+/* ───────────── Hero (unchanged) ───────────── */
+
 .rooms-catalog__hero {
   position: relative;
   display: flex;
@@ -81,10 +83,14 @@
   line-height: 1.55;
 }
 
+/* ───────────── Body ───────────── */
+
 .rooms-catalog__body {
   padding: clamp(28px, 3vw, 44px) clamp(20px, 6vw, 96px)
     clamp(40px, 5vw, 72px);
 }
+
+/* ───────────── Genre rail ───────────── */
 
 .genre-rail {
   display: grid;
@@ -130,19 +136,98 @@
   outline-offset: -2px;
 }
 
+/* ───────────── Grid ─────────────
+   Columns are driven by available width instead of hard-coded breakpoints:
+   as many ≥ 320px columns as fit, never overflowing narrow screens.
+   At the 1380px max width this gives 3 columns on desktop, 2 on tablets
+   and 1 on phones. */
+
 .rooms-catalog__grid {
   display: grid;
   width: min(100%, 1380px);
   margin: 0 auto;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 34px);
+  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: clamp(16px, 2.2vw, 32px);
+  list-style: none;
 }
+
+.rooms-catalog__cell {
+  min-width: 0;
+}
+
+/* ───────────── Skeleton (mirrors the card structure) ───────────── */
+
+.rooms-catalog__skeleton {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #222227;
+  border-radius: 6px;
+  background: #0c0c0e;
+}
+
+.rooms-catalog__skeleton-media,
+.rooms-catalog__skeleton-body span,
+.rooms-catalog__skeleton-body strong,
+.rooms-catalog__skeleton-body div {
+  background: linear-gradient(
+    100deg,
+    #151518 20%,
+    #202025 38%,
+    #151518 56%
+  );
+  background-size: 220% 100%;
+  animation: rooms-catalog-skeleton 1.3s ease-in-out infinite;
+}
+
+.rooms-catalog__skeleton-media {
+  aspect-ratio: 16 / 10;
+}
+
+.rooms-catalog__skeleton-body {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px 20px;
+}
+
+.rooms-catalog__skeleton-body strong {
+  width: 72%;
+  height: 26px;
+  border-radius: 2px;
+}
+
+.rooms-catalog__skeleton-body span {
+  width: 55%;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.rooms-catalog__skeleton-body div {
+  width: 100%;
+  height: 38px;
+  margin-top: 6px;
+  border-radius: 3px;
+}
+
+@keyframes rooms-catalog-skeleton {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* ───────────── Empty / error ───────────── */
 
 .rooms-catalog__empty {
   display: grid;
   justify-items: center;
   gap: 14px;
-  margin: 12vh auto 0;
+  margin: 10vh auto 0;
   color: #969190;
   font-family: "DM Sans", sans-serif;
   font-size: 1rem;
@@ -150,6 +235,7 @@
 }
 
 .rooms-catalog__empty p {
+  max-width: 34ch;
   margin: 0;
 }
 
@@ -165,7 +251,14 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
+  transition: background-color 140ms ease;
 }
+
+.rooms-catalog__empty button:hover {
+  background: rgba(239, 74, 59, 0.2);
+}
+
+/* ───────────── Responsive ───────────── */
 
 @media (max-width: 1100px) {
   .genre-rail {
@@ -183,12 +276,6 @@
 
   .genre-rail button {
     font-size: 0.76rem;
-  }
-}
-
-@media (max-width: 1024px) {
-  .rooms-catalog__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -235,11 +322,6 @@
     font-size: 0.74rem;
   }
 
-  .rooms-catalog__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-
   .rooms-catalog__title {
     max-width: 330px;
     font-size: clamp(2rem, 10vw, 2.7rem);
@@ -254,7 +336,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .genre-rail button {
+  .genre-rail button,
+  .rooms-catalog__empty button,
+  .rooms-catalog__skeleton-media,
+  .rooms-catalog__skeleton-body span,
+  .rooms-catalog__skeleton-body strong,
+  .rooms-catalog__skeleton-body div {
     transition: none;
+    animation: none;
   }
 }

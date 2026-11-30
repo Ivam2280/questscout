@@ -1,6 +1,6 @@
 import { useQuery } from "@apollo/client";
 import { Link } from "react-router-dom";
-import { QUERY_AllESCAPEROOMS } from "../../../utils/queries";
+import { QUERY_ESCAPE_ROOM_CATALOG } from "../../../utils/queries";
 import "./QuestRoomsSection.css";
 
 function QuestCard({ room, position }) {
@@ -31,8 +31,8 @@ function QuestRoomsFallback({ loading = false }) {
 }
 
 export default function QuestRoomsSection() {
-  const { data, loading, error } = useQuery(QUERY_AllESCAPEROOMS);
-  const rooms = (data?.getAllEscapeRooms || []).slice(0, 4);
+  const { data, loading, error } = useQuery(QUERY_ESCAPE_ROOM_CATALOG);
+  const rooms = (data?.getEscapeRoomCatalog || []).slice(0, 4);
 
   if (loading) return <QuestRoomsFallback loading />;
   if (error || rooms.length === 0) return <QuestRoomsFallback />;

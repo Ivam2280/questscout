@@ -5,7 +5,6 @@ const DEFAULT_CONFIG = Object.freeze({
   emailEnabled: false,
   demoPayments: true,
   paypalClientId: "",
-  paypalRate: 41,
   timezone: "Europe/Kyiv",
 });
 

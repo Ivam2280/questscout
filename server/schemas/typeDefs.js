@@ -111,6 +111,7 @@ const typeDefs = `
   type Query {
     me: User
     checkEmailExists(email: String!): Boolean!
+    getEscapeRoomCatalog: [EscapeRoom]
     getAllEscapeRooms: [EscapeRoom]
     getEscapeRoom(id: Int!): EscapeRoom
     getTopCompletedRooms: [EscapeRoom]

@@ -67,7 +67,7 @@ const paymentMutations = {
         }
         if (previous?.status === "APPROVED") return { id: booking.paypal_order_id };
       }
-      const amount = (booking.payment_amount / env.paypalRate).toFixed(2);
+      const amount = Number(booking.payment_amount).toFixed(2);
       const id = await createOrder(amount, booking.id);
       await booking.update({ paypal_order_id: id, paypal_amount: amount }, { transaction });
       return { id };

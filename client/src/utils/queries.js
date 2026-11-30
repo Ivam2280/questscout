@@ -47,6 +47,22 @@ export const QUERY_AllESCAPEROOMS = gql`
   }
 `;
 
+export const QUERY_ESCAPE_ROOM_CATALOG = gql`
+  query getEscapeRoomCatalog {
+    getEscapeRoomCatalog {
+      id
+      theme
+      genre
+      ageGroup
+      playersMin
+      playersMax
+      price
+      duration
+      image_url
+    }
+  }
+`;
+
 export const QUERY_ESCAPEROOM = gql`
   query getEscapeRoom($id: Int!) {
     getEscapeRoom(id: $id) {

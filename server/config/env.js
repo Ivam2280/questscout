@@ -44,7 +44,6 @@ const env = {
   emailFrom: process.env.EMAIL_FROM,
   paypalClientId: process.env.PAYPAL_CLIENT_ID || "",
   paypalClientSecret: process.env.PAYPAL_CLIENT_SECRET,
-  paypalRate: positiveInteger(process.env.PAYPAL_UAH_PER_USD, 41, "PAYPAL_UAH_PER_USD"),
 };
 
 function validateAdminEnv() {

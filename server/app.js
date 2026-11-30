@@ -53,7 +53,6 @@ async function createApp() {
     emailEnabled: emailEnabled(),
     demoPayments: env.demoPayments,
     paypalClientId: env.paypalClientId && env.paypalClientSecret ? env.paypalClientId : "",
-    paypalRate: env.paypalRate,
     timezone: env.timezone,
   }));
   app.use(express.json({ limit: "3mb" }));

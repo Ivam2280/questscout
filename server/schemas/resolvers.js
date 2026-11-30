@@ -17,6 +17,10 @@ function requireAdmin(context) {
 const resolvers = {
   Query: {
     checkEmailExists: async (_, { email }) => Boolean(await User.findOne({ where: { email: normalizeEmail(email) }, attributes: ["id"] })),
+    getEscapeRoomCatalog: async () => EscapeRoom.findAll({
+      attributes: ["id", "theme", "genre", "ageGroup", "playersMin", "playersMax", "price", "duration", "image_url"],
+      order: [["id", "ASC"]],
+    }),
     getAllEscapeRooms: async () => EscapeRoom.findAll({ include: [publicReviews], order: [["id", "ASC"]] }),
     getEscapeRoom: async (_, { id }) => EscapeRoom.findByPk(id, { include: [publicReviews] }),
     getTopCompletedRooms: async () => {
