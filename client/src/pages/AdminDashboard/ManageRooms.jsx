@@ -18,6 +18,7 @@ import {
   FaChild
 } from "react-icons/fa";
 import SnackBar from "../../components/SnackBarComponent/SnackBar";
+import ProgressiveImage from "../../components/ProgressiveImage/ProgressiveImage";
 import { formatCurrency } from "../../utils/currency";
 
 const DEFAULT_FORM_STATE = {
@@ -312,7 +313,14 @@ const ManageRooms = () => {
 
               {/* Зображення */}
               <div className="h-44 relative bg-black border-b border-[#2a2a2f]">
-                <img src={room.image_url} alt={room.theme} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
+                <ProgressiveImage
+                  src={room.image_url}
+                  alt={room.theme}
+                  className="admin-room-image"
+                  imageClassName="object-cover transition-opacity duration-300"
+                  loading="lazy"
+                  decoding="async"
+                />
 
                 {/* ID Badge */}
                 <div className="absolute top-3 left-3 bg-[#0a0a0b]/80 backdrop-blur-sm border border-[#2a2a2f] px-3 py-1.5 rounded text-sm font-bold text-[#f0f0f5] tracking-wider">
@@ -390,7 +398,14 @@ const ManageRooms = () => {
                     <td className="px-6 py-4 text-center text-base text-[#e0e0ea] font-medium">{room.theme}</td>
                     <td className="px-6 py-4">
                       <div className="flex justify-center">
-                        <img src={room.image_url} alt="" className="w-12 h-12 rounded object-cover border border-zinc-800 opacity-80" />
+                        <ProgressiveImage
+                          src={room.image_url}
+                          alt=""
+                          className="admin-room-image w-12 h-12 rounded border border-zinc-800"
+                          imageClassName="object-cover"
+                          loading="lazy"
+                          decoding="async"
+                        />
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center text-base text-[#e0e0ea] font-medium">{room.genre}</td>
@@ -460,7 +475,13 @@ const ManageRooms = () => {
                     >
                       {formData.image_url ? (
                         <>
-                          <img src={formData.image_url} alt="Preview" className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-30 transition-opacity" />
+                          <ProgressiveImage
+                            src={formData.image_url}
+                            alt="Preview"
+                            className="admin-upload-preview absolute inset-0"
+                            imageClassName="object-cover transition-opacity"
+                            decoding="async"
+                          />
                           <div className="relative z-10 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center">
                             <UploadCloud size={32} className="text-white mb-2" />
                             <span className="text-base font-bold text-white">Click to change image</span>
@@ -483,7 +504,14 @@ const ManageRooms = () => {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                       {formData.gallery.map((img, i) => (
                         <div key={i} className="relative h-24 bg-black rounded-lg overflow-hidden border border-[#2a2a2f] group">
-                          <img src={img} alt="" className="w-full h-full object-cover opacity-80" />
+                          <ProgressiveImage
+                            src={img}
+                            alt=""
+                            className="admin-gallery-preview"
+                            imageClassName="object-cover"
+                            loading="lazy"
+                            decoding="async"
+                          />
                           <button
                             type="button"
                             onClick={() => removeGalleryImage(i)}

@@ -1,5 +1,6 @@
 import { useQuery } from "@apollo/client";
 import { Link } from "react-router-dom";
+import ProgressiveImage from "../../../components/ProgressiveImage/ProgressiveImage";
 import { QUERY_ESCAPE_ROOM_CATALOG } from "../../../utils/queries";
 import "./QuestRoomsSection.css";
 
@@ -10,7 +11,13 @@ function QuestCard({ room, position }) {
       to={`/booking/${room.id}`}
       aria-label={`View ${room.theme}`}
     >
-      <img src={room.image_url} alt="" />
+      <ProgressiveImage
+        src={room.image_url}
+        alt=""
+        loading={position <= 2 ? "eager" : "lazy"}
+        fetchPriority={position === 1 ? "high" : "auto"}
+        decoding="async"
+      />
       <span className="home-quests-card-shade" aria-hidden="true" />
       <div className="home-quests-card-content">
         <span>{room.genre}</span>
@@ -30,11 +37,32 @@ function QuestRoomsFallback({ loading = false }) {
   );
 }
 
+function QuestRoomsSkeleton() {
+  return (
+    <section className="home-quests" aria-labelledby="home-quests-loading-title" aria-busy="true">
+      <div className="home-quests-heading">
+        <h2 id="home-quests-loading-title">
+          Featured <span>quests</span>
+        </h2>
+      </div>
+
+      <div className="home-quests-mosaic" aria-hidden="true">
+        {[1, 2, 3, 4].map((position) => (
+          <div
+            className={`home-quests-card home-quests-card-${position} home-quests-card-skeleton`}
+            key={position}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function QuestRoomsSection() {
   const { data, loading, error } = useQuery(QUERY_ESCAPE_ROOM_CATALOG);
   const rooms = (data?.getEscapeRoomCatalog || []).slice(0, 4);
 
-  if (loading) return <QuestRoomsFallback loading />;
+  if (loading) return <QuestRoomsSkeleton />;
   if (error || rooms.length === 0) return <QuestRoomsFallback />;
 
   return (

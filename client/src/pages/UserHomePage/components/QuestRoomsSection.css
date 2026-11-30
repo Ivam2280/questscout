@@ -116,6 +116,20 @@
   outline-offset: 4px;
 }
 
+.home-quests-card-skeleton {
+  border-color: rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.045) 48%, transparent 60%) 100% 0 / 220% 100%,
+    radial-gradient(circle at 35% 28%, rgba(239, 74, 59, 0.1), transparent 52%),
+    #111114;
+  animation: home-quests-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes home-quests-shimmer {
+  from { background-position: 100% 0, 0 0, 0 0; }
+  to { background-position: -120% 0, 0 0, 0 0; }
+}
+
 .home-quests-fallback {
   display: grid;
   min-height: 360px;
@@ -221,6 +235,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .home-quests-card-skeleton {
+    animation: none;
+  }
+
   .home-quests-card img {
     transition: none;
   }

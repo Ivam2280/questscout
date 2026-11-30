@@ -1,119 +1,190 @@
 .site-footer {
-  padding: 64px 28px 32px;
-  border-top: 1px solid rgba(192,57,43,0.18);
-  color: #fff;
-  background: #0a0a0b;
-  font-family: Barlow, "DM Sans", sans-serif;
+  padding: clamp(52px, 6vw, 88px) clamp(24px, 5vw, 88px) 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: #f4f3f2;
+  background: #111113;
+  font-family: "DM Sans", sans-serif;
 }
 
-.footer-grid {
+.footer-shell {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+}
+
+.footer-main {
   display: grid;
-  grid-template-columns: 2.2fr 1fr 1fr 1.2fr;
-  gap: 48px;
-  width: min(100%, 1100px);
-  margin: 0 auto 56px;
+  width: min(100%, 1160px);
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  margin-inline: auto;
+  padding-bottom: clamp(44px, 5vw, 72px);
 }
 
-.footer-brand > a { margin-bottom: 28px; transition: opacity 0.2s ease; }
-.footer-brand > a:hover { opacity: 0.85; }
+.footer-brand {
+  max-width: 440px;
+}
+
+.footer-brand > .questscout-logo {
+  margin-bottom: 24px;
+}
 
 .footer-brand p {
-  max-width: 340px;
+  max-width: 370px;
   margin: 0;
-  color: rgba(255,255,255,0.7);
+  color: #a6a4a6;
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.65;
+}
+
+.footer-rooms-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  color: #f34b3f;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.footer-rooms-link:hover {
+  color: #ff7567;
+}
+
+.footer-rooms-link:focus-visible,
+.footer-link-group a:focus-visible,
+.footer-bottom button:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid #f34b3f;
+  outline-offset: 5px;
+}
+
+.footer-link-group {
+  padding-top: 7px;
+}
+
+.footer-link-groups {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  justify-content: end;
+  gap: clamp(84px, 10vw, 140px);
 }
 
 .footer-heading {
-  position: relative;
-  display: inline-block;
   margin: 0 0 22px;
-  padding-bottom: 10px;
-  color: #e74c3c;
-  font-size: 13px;
+  color: #f34b3f;
+  font-family: Barlow, "DM Sans", sans-serif;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
-.footer-heading::after {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 28px;
-  height: 2px;
-  border-radius: 1px;
-  background: #e74c3c;
-  content: "";
-}
-
-.footer-link-list,
-.footer-contact-list {
-  display: flex;
+.footer-link-group ul {
+  display: grid;
+  gap: 14px;
   margin: 0;
   padding: 0;
-  flex-direction: column;
   list-style: none;
 }
 
-.footer-link-list { gap: 14px; }
-.footer-contact-list { gap: 18px; }
-
-.footer-link-list a,
-.footer-contact-list a {
-  color: rgba(255,255,255,0.8);
+.footer-link-group a {
+  color: #c3c1c3;
   font-size: 15px;
+  line-height: 1.4;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 160ms ease;
 }
 
-.footer-link-list a { display: inline-block; font-weight: 500; letter-spacing: 0.02em; }
-.footer-link-list a:hover,
-.footer-contact-list a:hover { color: #e74c3c; }
-
-.footer-contact-list a,
-.footer-address {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.footer-contact-list svg { flex: 0 0 auto; opacity: 0.7; }
-.footer-address { align-items: flex-start; color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.6; }
-.footer-address svg { margin-top: 3px; }
-
-.footer-divider {
-  width: min(100%, 1100px);
-  height: 1px;
-  margin: 0 auto 28px;
-  background: linear-gradient(90deg, transparent, rgba(192,57,43,0.3) 20%, rgba(192,57,43,0.3) 80%, transparent);
+.footer-link-group a:hover {
+  color: #fff;
 }
 
 .footer-bottom {
   display: flex;
-  width: min(100%, 1100px);
+  width: min(100%, 1160px);
+  min-height: 52px;
   align-items: center;
-  justify-content: space-between;
-  margin: 0 auto;
+  justify-content: flex-start;
+  gap: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-inline: auto;
+  padding-top: 18px;
 }
 
 .footer-bottom p {
   margin: 0;
-  color: rgba(255,255,255,0.55);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  color: #89878a;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 @media (max-width: 900px) {
-  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
-  .footer-brand { grid-column: 1 / -1; }
+  .footer-main {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .footer-link-groups {
+    gap: 20px;
+  }
 }
 
-@media (max-width: 620px) {
-  .site-footer { padding-inline: 24px; }
-  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
-  .footer-brand { grid-column: auto; }
-  .footer-bottom { justify-content: center; text-align: center; }
+@media (max-width: 760px) {
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 36px 28px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-link-groups {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr);
+    justify-content: start;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-footer {
+    padding-inline: 20px;
+  }
+
+  .footer-main {
+    gap: 32px 20px;
+  }
+
+  .footer-link-groups {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    justify-content: start;
+    gap: 12px;
+  }
+
+  .footer-brand p {
+    font-size: 15px;
+  }
+
+  .footer-heading {
+    margin-bottom: 17px;
+    font-size: 13px;
+  }
+
+  .footer-link-group ul {
+    gap: 12px;
+  }
+
+  .footer-link-group a {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-rooms-link,
+  .footer-link-group a {
+    transition: none;
+  }
 }
