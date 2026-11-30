@@ -13,7 +13,8 @@ reviews from a dedicated dashboard.
 
 The project combines a responsive React interface with a GraphQL API and a
 PostgreSQL database hosted on Neon. Optional integrations add Google sign-in,
-email verification and PayPal Sandbox payments.
+email verification and PayPal Sandbox payments. All catalogue prices, booking
+totals and payment amounts use US dollars (USD).
 
 ## Live demo
 
@@ -277,7 +278,6 @@ credentials.
 | `EMAIL_FROM` | No | Verified sender address |
 | `PAYPAL_CLIENT_ID` | No | PayPal Sandbox REST application client ID |
 | `PAYPAL_CLIENT_SECRET` | No | PayPal Sandbox REST application secret |
-| `PAYPAL_UAH_PER_USD` | No | Demonstration UAH-to-USD conversion rate |
 
 See [.env.example](.env.example) for the complete template.
 
@@ -329,6 +329,8 @@ PAYPAL_CLIENT_SECRET=your-sandbox-client-secret
 Use a separate **Personal Sandbox account** as the buyer. Never use the Business
 seller account or real PayPal credentials during development. Leave
 `DEMO_PAYMENTS=true` to keep the built-in demonstration checkout available.
+PayPal orders are created directly in USD, matching the prices stored by the
+application.
 
 ## Available commands
 
