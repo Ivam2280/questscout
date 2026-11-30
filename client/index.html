@@ -6,6 +6,28 @@
     <meta name="theme-color" content="#0f0f0f" />
     <meta name="description" content="Discover escape rooms, plan your adventure and book your next challenge with QuestScout." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      (() => {
+        const path = window.location.pathname;
+        const image =
+          path === "/" || path === "/home"
+            ? "/images/ui/home-hero.jpg"
+            : path === "/escaperooms"
+              ? "/images/ui/catalog-hero.jpg"
+              : path === "/login"
+                ? "/images/ui/login-hero.jpg"
+                : "";
+
+        if (!image) return;
+        const preload = document.createElement("link");
+        preload.rel = "preload";
+        preload.as = "image";
+        preload.href = image;
+        preload.fetchPriority = "high";
+        document.head.append(preload);
+      })();
+    </script>
     <title>QuestScout — Escape room adventures</title>
   </head>
   <body>

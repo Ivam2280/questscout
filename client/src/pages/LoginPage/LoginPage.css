@@ -33,7 +33,18 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background: url("../../assets/auth-login-investigation.jpg") center 54% / cover no-repeat;
+  background: #0b0b0d;
+}
+
+.auth-showcase .progressive-image,
+.auth-showcase .progressive-image > img {
+  width: 100%;
+  height: 100%;
+}
+
+.auth-showcase .progressive-image > img {
+  object-fit: cover;
+  object-position: center 54%;
 }
 
 .auth-showcase::before {

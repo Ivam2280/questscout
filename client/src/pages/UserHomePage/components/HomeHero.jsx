@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
-import heroImage from "../../../assets/welcomePageImages/quest-evidence-hero-clean.jpg";
+import ProgressiveImage from "../../../components/ProgressiveImage/ProgressiveImage";
+
+const heroImage = "/images/ui/home-hero.jpg";
 
 export default function HomeHero() {
   const scrollToProcess = (event) => {
@@ -13,7 +15,13 @@ export default function HomeHero() {
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
       <div className="home-hero-visual" aria-hidden="true">
-        <img src={heroImage} alt="" />
+        <ProgressiveImage
+          src={heroImage}
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
 
       <div className="home-hero-inner">

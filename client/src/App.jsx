@@ -5,22 +5,38 @@ import AdminLayout from "./components/Admin/AdminLayout";
 import MainLayout from "./components/layout/MainLayout";
 import { AdminRoute, GuestOnlyRoute, ProtectedRoute } from "./components/routing/RouteGuards";
 import { apolloClient } from "./lib/apolloClient";
+import {
+  loadAboutUsPage,
+  loadAdminDashboard,
+  loadBookingPage,
+  loadChangePasswordPage,
+  loadEscapeRoomsPage,
+  loadLoginPage,
+  loadManageBookings,
+  loadManageReviews,
+  loadManageRooms,
+  loadManageUsers,
+  loadMyAccountPage,
+  loadMyBookingsPage,
+  loadSignUpPage,
+  loadUserHomePage,
+} from "./lib/routeLoaders";
 import { UserBookingsProvider } from "./utils/UserBookingsContext";
 
-const AboutUsPage = lazy(() => import("./pages/AboutUsPage/AboutUsPage"));
-const AdminDashboard = lazy(() => import("./pages/AdminDashboard/AdminDashboard"));
-const BookingPage = lazy(() => import("./pages/BookingPage/BookingPage"));
-const ChangePasswordPage = lazy(() => import("./pages/ChangePasswordPage/ChangePasswordPage"));
-const EscapeRoomsPage = lazy(() => import("./pages/EscapeRoomsPage/EscapeRoomsPage"));
-const LoginPage = lazy(() => import("./pages/LoginPage/LoginPage"));
-const ManageBookings = lazy(() => import("./pages/AdminDashboard/ManageBookings"));
-const ManageReviews = lazy(() => import("./pages/AdminDashboard/ManageReviews"));
-const ManageRooms = lazy(() => import("./pages/AdminDashboard/ManageRooms"));
-const ManageUsers = lazy(() => import("./pages/AdminDashboard/ManageUsers"));
-const MyAccountPage = lazy(() => import("./pages/MyAccountPage/MyAccountPage"));
-const MyBookingsPage = lazy(() => import("./pages/MyBookingsPage/MyBookingsPage"));
-const SignUpPage = lazy(() => import("./pages/SignUpPage/SignUpPage"));
-const UserHomePage = lazy(() => import("./pages/UserHomePage/UserHomePage"));
+const AboutUsPage = lazy(loadAboutUsPage);
+const AdminDashboard = lazy(loadAdminDashboard);
+const BookingPage = lazy(loadBookingPage);
+const ChangePasswordPage = lazy(loadChangePasswordPage);
+const EscapeRoomsPage = lazy(loadEscapeRoomsPage);
+const LoginPage = lazy(loadLoginPage);
+const ManageBookings = lazy(loadManageBookings);
+const ManageReviews = lazy(loadManageReviews);
+const ManageRooms = lazy(loadManageRooms);
+const ManageUsers = lazy(loadManageUsers);
+const MyAccountPage = lazy(loadMyAccountPage);
+const MyBookingsPage = lazy(loadMyBookingsPage);
+const SignUpPage = lazy(loadSignUpPage);
+const UserHomePage = lazy(loadUserHomePage);
 
 function PageLoader() {
   return (

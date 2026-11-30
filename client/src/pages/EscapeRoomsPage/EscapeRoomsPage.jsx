@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@apollo/client";
 import EscapeRoomCard from "../../components/EscapeRoomCardComponent/EscapeRoomCard";
+import ProgressiveImage from "../../components/ProgressiveImage/ProgressiveImage";
 import ScrollToTop from "../../components/ScrollToTopWrapper/ScrollToTopWrapper";
 import { QUERY_ESCAPE_ROOM_CATALOG } from "../../utils/queries";
-import questRoomsHero from "../../assets/quest-rooms-hero.jpg";
 import GenreRail from "./components/GenreRail";
 import "./EscapeRoomsPage.css";
+
+const questRoomsHero = "/images/ui/catalog-hero.jpg";
 
 const SKELETON_COUNT = 6;
 const SKELETON_KEYS = Array.from(
@@ -52,11 +54,14 @@ function EscapeRoomsPage() {
   return (
     <main className="rooms-catalog">
       <section className="rooms-catalog__hero">
-        <img
+        <ProgressiveImage
           className="rooms-catalog__hero-media"
           src={questRoomsHero}
           alt=""
           aria-hidden="true"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="rooms-catalog__hero-inner">
           <h1 className="rooms-catalog__title">
