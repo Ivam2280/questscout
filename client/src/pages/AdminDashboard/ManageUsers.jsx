@@ -5,6 +5,7 @@ import { DELETE_USER, TOGGLE_BLOCK_USER } from "../../utils/mutations";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Trash2, Users, Ban, Unlock, Lock, BarChart2, X, CheckCircle2 } from "lucide-react";
 import SnackBar from "../../components/SnackBarComponent/SnackBar";
+import { formatCurrency } from "../../utils/currency";
 
 const ManageUsers = () => {
   // ─── СТАНИ ───
@@ -223,7 +224,7 @@ const ManageUsers = () => {
                   <div className="flex flex-col gap-1">
                     <span className="text-sm font-bold text-[#b0b0ba] uppercase tracking-wider">Total Spent</span>
                     <span className="text-4xl font-light text-[#f0f0f5]">
-                      {statsModalUser.stats?.totalSpent || 0} <span className="text-sm text-[#8a8a96] font-medium">UAH</span>
+                      {formatCurrency(statsModalUser.stats?.totalSpent)}
                     </span>
                   </div>
                 </div>

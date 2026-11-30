@@ -722,11 +722,7 @@
   }
 
   .home-hero-secondary {
-    width: max-content;
-    min-height: 40px;
-    padding-inline: 2px;
-    border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.48);
+    display: none;
   }
 
   .home-process {

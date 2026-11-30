@@ -25,6 +25,7 @@ import {
   QUERY_ALLUSERS,
   QUERY_AllESCAPEROOMS,
 } from "../../utils/queries";
+import { formatCurrency } from "../../utils/currency";
 
 const COLORS = {
   accent: "#ef4b3f",
@@ -43,8 +44,6 @@ const STATUS_COLORS = {
 };
 
 const formatNumber = (value) => new Intl.NumberFormat("en-US").format(value || 0);
-
-const formatCurrency = (value) => `${formatNumber(value)} UAH`;
 
 const getBookingAmount = (booking) =>
   Number(booking.payment_amount) ||

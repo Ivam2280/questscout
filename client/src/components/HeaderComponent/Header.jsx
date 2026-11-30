@@ -24,6 +24,7 @@ export default function Header() {
   const navLinksRef = useRef({});
   const isLoggedIn = Auth.loggedIn();
   const profile = isLoggedIn ? Auth.getProfile()?.data || {} : {};
+  const isAccountActive = location.pathname === "/myaccount" || location.pathname === "/changepassword";
   const isLinkActive = useCallback((link) => {
     if (link.key === "rooms") {
       return location.pathname === "/escaperooms" || location.pathname.startsWith("/booking/");
@@ -142,6 +143,7 @@ export default function Header() {
                 isLoggedIn={isLoggedIn}
                 profile={profile}
                 isOpen={isAccountOpen}
+                isActive={isAccountActive}
                 onToggle={() => setIsAccountOpen((current) => !current)}
                 onLogout={handleLogout}
               />

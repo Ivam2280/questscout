@@ -1,7 +1,7 @@
 import { ChevronDown, LayoutDashboard, LogOut, Settings, UserRound } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export default function HeaderAuthAction({ isLoggedIn, profile, isOpen, onToggle, onLogout }) {
+export default function HeaderAuthAction({ isLoggedIn, profile, isOpen, isActive, onToggle, onLogout }) {
   if (!isLoggedIn) {
     return (
       <Link className="header-sign-in" to="/login">
@@ -14,7 +14,7 @@ export default function HeaderAuthAction({ isLoggedIn, profile, isOpen, onToggle
   const accountName = profile.firstName?.trim() || (profile.isAdmin ? "Admin" : "Account");
 
   return (
-    <div className="header-account">
+    <div className={`header-account${isActive ? " is-active" : ""}`}>
       <button
         type="button"
         className={`header-account-trigger${isOpen ? " is-open" : ""}`}

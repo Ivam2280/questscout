@@ -21,6 +21,7 @@ import { DELETE_BOOKING } from "../../utils/mutations";
 import { QUERY_COMPLETEDBOOKINGS } from "../../utils/queries";
 import { useUserBookingsContext } from "../../utils/UserBookingsContext";
 import Auth from "../../utils/auth";
+import { formatCurrency } from "../../utils/currency";
 import "./MyBookingsPage.css";
 
 function formatDate(value) {
@@ -149,7 +150,7 @@ function BookingRow({ booking, onPayment, onDelete }) {
       <div className="booking-row__aside">
         <div className="booking-row__price">
           <span>{paid || historical ? "Total:" : "Amount due:"}</span>
-          <strong>{booking.total} UAH</strong>
+          <strong>{formatCurrency(booking.total)}</strong>
         </div>
         <div className={`booking-row__actions${cancelled ? " is-single" : ""}`}>
           {!cancelled && (
@@ -211,7 +212,7 @@ function ConfirmDialog({ booking, onClose, onConfirm, busy }) {
           <div className="booking-dialog__notice">
             {booking.payment_method?.includes("Demo")
               ? "The demo payment will be cancelled. No money was charged."
-              : `${booking.total} UAH will be refunded through PayPal Sandbox.`}
+              : `${formatCurrency(booking.total)} will be refunded through PayPal Sandbox.`}
           </div>
         )}
         <div className="booking-dialog__actions">

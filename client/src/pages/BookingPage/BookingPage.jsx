@@ -19,6 +19,7 @@ import ReviewForm from "../../components/ReviewForm/ReviewForm";
 import ReviewList from "../../components/ReviewList/ReviewList";
 import ScrollToTop from "../../components/ScrollToTopWrapper/ScrollToTopWrapper";
 import SnackBar from "../../components/SnackBarComponent/SnackBar";
+import { formatCurrency } from "../../utils/currency";
 import { QUERY_ESCAPEROOM } from "../../utils/queries";
 import "./BookingPage.css";
 
@@ -206,7 +207,7 @@ function BookingPage() {
 
                   <div className="room-price">
                     <span>Price per player:</span>
-                    <strong>{escapeRoom.price} UAH</strong>
+                    <strong>{formatCurrency(escapeRoom.price)}</strong>
                   </div>
 
                   <a

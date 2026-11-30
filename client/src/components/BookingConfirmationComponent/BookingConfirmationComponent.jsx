@@ -9,6 +9,7 @@ import {
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import dayjs from "dayjs";
+import { formatCurrency } from "../../utils/currency";
 import { QUERY_SINGLEBOOKING } from "../../utils/queries";
 import PayPalPaymentModal from "../PayPalPaymentModal/PayPalPaymentModal";
 
@@ -78,7 +79,7 @@ function BookingConfirmationComponent({ bookingDetails }) {
 
           <div className="booking-confirmation__total">
             <span>Total:</span>
-            <strong>{totalPrice} UAH</strong>
+            <strong>{formatCurrency(totalPrice)}</strong>
           </div>
 
           <div className="booking-confirmation__actions">

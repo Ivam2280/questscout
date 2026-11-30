@@ -4,6 +4,7 @@ import { FaCheck, FaLock, FaMinus, FaPlus, FaUserFriends } from "react-icons/fa"
 import { Link } from "react-router-dom";
 import dayjs from "dayjs";
 import Auth from "../../utils/auth";
+import { formatCurrency } from "../../utils/currency";
 import { useUserBookingsContext } from "../../utils/UserBookingsContext";
 import SnackBar from "../SnackBarComponent/SnackBar";
 
@@ -124,13 +125,13 @@ function BookingForm({ formData, setFormData, setConfirmationPage, escapeRoom })
           </div>
           <div>
             <dt>Price:</dt>
-            <dd>{escapeRoom?.price || 0} UAH × {players}</dd>
+            <dd>{formatCurrency(escapeRoom?.price)} × {players}</dd>
           </div>
         </dl>
 
         <div className="booking-summary__total">
           <span>Total:</span>
-          <strong>{total} UAH</strong>
+          <strong>{formatCurrency(total)}</strong>
         </div>
 
         {isLoggedIn ? (
