@@ -15,6 +15,7 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import dayjs from "dayjs";
 import PayPalPaymentModal from "../../components/PayPalPaymentModal/PayPalPaymentModal";
+import ProgressiveImage from "../../components/ProgressiveImage/ProgressiveImage";
 import ScrollToTop from "../../components/ScrollToTopWrapper/ScrollToTopWrapper";
 import SnackBar from "../../components/SnackBarComponent/SnackBar";
 import { DELETE_BOOKING } from "../../utils/mutations";
@@ -118,7 +119,12 @@ function BookingRow({ booking, onPayment, onDelete }) {
       transition={{ duration: 0.14 }}
     >
       <Link className="booking-row__image" to={`/booking/${booking.escape_room_id}`} aria-label={`Open ${booking.escaperoom.theme}`}>
-        <img src={booking.escaperoom.image_url} alt="" />
+        <ProgressiveImage
+          src={booking.escaperoom.image_url}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
       </Link>
 
       <div className="booking-row__main">

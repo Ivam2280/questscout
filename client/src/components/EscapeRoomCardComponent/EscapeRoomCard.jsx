@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaUsers, FaClock, FaChild, FaArrowRight } from "react-icons/fa";
 import { formatCurrency } from "../../utils/currency";
+import ProgressiveImage from "../ProgressiveImage/ProgressiveImage";
 
 /* Card styles live in this file. They are injected into <head> once,
    at module load, so N cards on the page don't produce N <style> tags.
@@ -63,6 +64,10 @@ const STYLES = `
 .room-card__placeholder {
   width: 100%;
   height: 100%;
+}
+
+.room-card__image-shell {
+  --progressive-image-opacity: 0.88;
 }
 
 .room-card__image {
@@ -239,6 +244,10 @@ const STYLES = `
     transform: scale(1.04);
   }
 
+  .room-card:hover .room-card__image-shell {
+    --progressive-image-opacity: 1;
+  }
+
   .room-card:hover .room-card__title {
     color: #ef4a3b;
   }
@@ -299,8 +308,9 @@ const EscapeRoomCard = ({ room, priority = false }) => {
     <Link to={`/booking/${room.id}`} className="room-card">
       <div className="room-card__media">
         {hasImage ? (
-          <img
-            className="room-card__image"
+          <ProgressiveImage
+            className="room-card__image-shell"
+            imageClassName="room-card__image"
             src={room.image_url}
             alt=""
             loading={priority ? "eager" : "lazy"}

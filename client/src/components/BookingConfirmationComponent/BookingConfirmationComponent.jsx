@@ -12,6 +12,7 @@ import dayjs from "dayjs";
 import { formatCurrency } from "../../utils/currency";
 import { QUERY_SINGLEBOOKING } from "../../utils/queries";
 import PayPalPaymentModal from "../PayPalPaymentModal/PayPalPaymentModal";
+import ProgressiveImage from "../ProgressiveImage/ProgressiveImage";
 
 function BookingConfirmationComponent({ bookingDetails }) {
   const [showPaymentModal, setShowPaymentModal] = useState(false);
@@ -55,7 +56,13 @@ function BookingConfirmationComponent({ bookingDetails }) {
         transition={{ duration: 0.28, ease: "easeOut" }}
       >
         <div className="booking-confirmation__image">
-          <img src={bookingDetails.escapeRoomImage} alt={bookingDetails.escapeRoomTheme} />
+          <ProgressiveImage
+            src={bookingDetails.escapeRoomImage}
+            alt={bookingDetails.escapeRoomTheme}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
           <div>
             <strong>{bookingDetails.escapeRoomTheme}</strong>
           </div>

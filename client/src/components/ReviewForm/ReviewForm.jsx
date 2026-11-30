@@ -72,12 +72,12 @@ function ReviewForm({ escapeRoomId, refetch, onSuccess }) {
         </div>
       ) : (
         <form onSubmit={handleSubmit}>
-          <label>
-            <span>Your rating</span>
+          <label className="review-form__rating-label">
+            <span>Your rating:</span>
             <RatingInput rating={rating} setRating={setRating} />
           </label>
           <label>
-            <span>Your review</span>
+            <span>Your review:</span>
             <textarea
               value={comment}
               onChange={(event) => setComment(event.target.value)}

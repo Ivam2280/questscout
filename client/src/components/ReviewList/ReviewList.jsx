@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { FaRegStar, FaStar } from "react-icons/fa";
 
 const ITEMS_PER_PAGE = 3;
@@ -9,7 +8,9 @@ function ReviewStars({ rating = 0 }) {
   return (
     <div className="review-stars" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }, (_, index) =>
-        index < rounded ? <FaStar key={index} /> : <FaRegStar key={index} />,
+        index < rounded
+          ? <FaStar key={index} aria-hidden="true" />
+          : <FaRegStar key={index} aria-hidden="true" />,
       )}
     </div>
   );
@@ -21,8 +22,11 @@ function ReviewList({ reviews = [] }) {
   if (reviews.length === 0) {
     return (
       <div className="review-list review-list--empty">
-        <h3>No reviews yet</h3>
-        <p>Be the first guest to share an experience with this room.</p>
+        <span className="review-list__empty-mark" aria-hidden="true">“</span>
+        <div>
+          <h3>No reviews yet</h3>
+          <p>Be the first guest to share an experience with this room.</p>
+        </div>
       </div>
     );
   }
@@ -33,38 +37,37 @@ function ReviewList({ reviews = [] }) {
 
   return (
     <div className="review-list">
-      <div className="review-list__heading">
-        <h3>What guests say</h3>
-        <span>{reviews.length} {reviews.length === 1 ? "review" : "reviews"}</span>
-      </div>
+      <div className="review-list__items">
+        {visibleReviews.map((review) => {
+          const firstName = review.user?.firstName || "Guest";
+          const lastName = review.user?.lastName || "";
+          const initials = `${firstName[0] || "G"}${lastName[0] || ""}`;
 
-      <AnimatePresence initial={false}>
-        {visibleReviews.map((review) => (
-          <motion.article
-            className="review-card"
-            key={review.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            <header>
-              <div>
-                <strong>{review.user.firstName} {review.user.lastName}</strong>
+          return (
+            <article className="review-card" key={review.id}>
+              <header className="review-card__header">
+                <div className="review-card__author">
+                  <span className="review-card__avatar" aria-hidden="true">
+                    {initials}
+                  </span>
+                  <div className="review-card__identity">
+                    <strong>{firstName} {lastName}</strong>
+                    <time>{review.created_at}</time>
+                  </div>
+                </div>
                 {review.rating && <ReviewStars rating={review.rating} />}
-              </div>
-              <time>{review.created_at}</time>
-            </header>
-            {review.comment && <p>{review.comment}</p>}
-            {review.reply && (
-              <div className="review-card__reply">
-                <strong>QuestScout replied</strong>
-                <p>{review.reply}</p>
-              </div>
-            )}
-          </motion.article>
-        ))}
-      </AnimatePresence>
+              </header>
+              {review.comment && <p>{review.comment}</p>}
+              {review.reply && (
+                <div className="review-card__reply">
+                  <strong>QuestScout replied</strong>
+                  <p>{review.reply}</p>
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
 
       {(canShowMore || canCollapse) && (
         <div className="review-list__actions">

@@ -8,13 +8,13 @@ import {
   FaRegStar,
   FaSignal,
   FaStar,
-  FaTheaterMasks,
   FaUserFriends,
 } from "react-icons/fa";
 import { Link, useParams } from "react-router-dom";
 import BookingCalendar from "../../components/BookingCalendar/BookingCalendar";
 import BookingConfirmationComponent from "../../components/BookingConfirmationComponent/BookingConfirmationComponent";
 import BookingFormComponent from "../../components/BookingFormComponent/BookingForm";
+import ProgressiveImage from "../../components/ProgressiveImage/ProgressiveImage";
 import ReviewForm from "../../components/ReviewForm/ReviewForm";
 import ReviewList from "../../components/ReviewList/ReviewList";
 import ScrollToTop from "../../components/ScrollToTopWrapper/ScrollToTopWrapper";
@@ -22,12 +22,6 @@ import SnackBar from "../../components/SnackBarComponent/SnackBar";
 import { formatCurrency } from "../../utils/currency";
 import { QUERY_ESCAPEROOM } from "../../utils/queries";
 import "./BookingPage.css";
-
-const pageMotion = {
-  initial: { opacity: 0, y: 18 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.45 } },
-  exit: { opacity: 0, y: -14, transition: { duration: 0.25 } },
-};
 
 function RoomLoadingState() {
   return (
@@ -107,14 +101,34 @@ function BookingPage() {
 
   const images = [escapeRoom.image_url, ...(escapeRoom.gallery || [])].filter(Boolean);
   const reviews = escapeRoom.reviews || [];
+  // label используется только для подсказки (title) и скринридеров
   const facts = [
-    { label: "Duration", value: `${escapeRoom.duration} min`, icon: <FaClock /> },
     {
+      key: "duration",
+      label: "Duration",
+      value: `${escapeRoom.duration}`,
+      unit: "min",
+      icon: <FaClock />,
+    },
+    {
+      key: "players",
       label: "Group size",
-      value: `${escapeRoom.playersMin}–${escapeRoom.playersMax} players`,
+      value: `${escapeRoom.playersMin}–${escapeRoom.playersMax}`,
+      unit: "players",
       icon: <FaUserFriends />,
     },
-    { label: "Age", value: escapeRoom.ageGroup, icon: <FaChild /> },
+    {
+      key: "age",
+      label: "Age",
+      value: escapeRoom.ageGroup,
+      icon: <FaChild />,
+    },
+    {
+      key: "difficulty",
+      label: "Difficulty",
+      value: escapeRoom.difficulty,
+      icon: <FaSignal />,
+    },
   ];
 
   return (
@@ -122,7 +136,7 @@ function BookingPage() {
       <div className="booking-shell">
         <>
           {!confirmationPage ? (
-            <motion.div key="booking" {...pageMotion}>
+            <div key="booking">
               <Link className="booking-back-link" to="/escaperooms">
                 <FaArrowLeft aria-hidden="true" /> All rooms
               </Link>
@@ -130,17 +144,14 @@ function BookingPage() {
               <section className="room-overview" aria-labelledby="room-title">
                 <div className="room-gallery">
                   <div className="room-gallery__main">
-                    <AnimatePresence mode="wait">
-                      <motion.img
-                        key={activeImage}
-                        src={activeImage || escapeRoom.image_url}
-                        alt={escapeRoom.theme}
-                        initial={{ opacity: 0.45 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0.45 }}
-                        transition={{ duration: 0.25 }}
-                      />
-                    </AnimatePresence>
+                    <ProgressiveImage
+                      key={activeImage}
+                      src={activeImage || escapeRoom.image_url}
+                      alt={escapeRoom.theme}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                    />
                   </div>
 
                   {images.length > 1 && (
@@ -154,7 +165,12 @@ function BookingPage() {
                           aria-label={`View image ${index + 1}`}
                           aria-pressed={activeImage === image}
                         >
-                          <img src={image} alt="" />
+                          <ProgressiveImage
+                            src={image}
+                            alt=""
+                            loading={index === 0 ? "eager" : "lazy"}
+                            decoding="async"
+                          />
                         </button>
                       ))}
                     </div>
@@ -162,6 +178,9 @@ function BookingPage() {
                 </div>
 
                 <div className="room-overview__content">
+                  <div className="room-overview__genre">
+                    <span>{escapeRoom.genre}</span>
+                  </div>
                   <h1 id="room-title">{escapeRoom.theme}</h1>
                   <div className="room-overview__meta">
                     <div
@@ -181,29 +200,26 @@ function BookingPage() {
                           : "New"}
                       </strong>
                     </div>
-                    <div className="room-traits" aria-label="Room genre and difficulty">
-                      <span>
-                        <FaTheaterMasks aria-hidden="true" />
-                        {escapeRoom.genre}
-                      </span>
-                      <span>
-                        <FaSignal aria-hidden="true" />
-                        {escapeRoom.difficulty}
-                      </span>
-                    </div>
                   </div>
                   <p className="room-overview__description">{escapeRoom.description}</p>
-
-                  <div className="room-facts">
+                  <ul className="room-facts" aria-label="Room details">
                     {facts.map((fact) => (
-                      <div key={fact.label}>
-                        <span className="room-facts__icon" aria-hidden="true">
+                      <li
+                        key={fact.key}
+                        className={`room-fact room-fact--${fact.key}`}
+                        title={fact.label}
+                      >
+                        <span className="room-fact__icon" aria-hidden="true">
                           {fact.icon}
                         </span>
-                        <strong>{fact.value}</strong>
-                      </div>
+                        <strong className="room-fact__value">
+                          <span className="visually-hidden">{fact.label}: </span>
+                          {fact.value}
+                          {fact.unit ? ` ${fact.unit}` : ""}
+                        </strong>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
                   <div className="room-price">
                     <span>Price per player:</span>
@@ -243,10 +259,8 @@ function BookingPage() {
               </section>
 
               <section className="booking-reviews" aria-labelledby="reviews-title">
-                <header className="booking-section-heading booking-section-heading--reviews booking-section-heading--compact">
-                  <div>
-                    <h2 id="reviews-title">Reviews</h2>
-                  </div>
+                <header className="booking-reviews__heading">
+                  <h2 id="reviews-title">Reviews</h2>
                 </header>
                 <div className="booking-reviews__layout">
                   <ReviewList reviews={reviews} />
@@ -257,7 +271,7 @@ function BookingPage() {
                   />
                 </div>
               </section>
-            </motion.div>
+            </div>
           ) : (
             <div key="confirmation">
               <BookingConfirmationComponent
