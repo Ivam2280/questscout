@@ -85,27 +85,27 @@ instance may need a short moment to wake after a period of inactivity.
 
 ### Authentication
 
-![QuestScout authentication form](docs/screenshots/15-login.webp)
+![QuestScout authentication form](docs/screenshots/12-login.webp)
 
 ### Account
 
-![QuestScout authenticated account page](docs/screenshots/07-my-account.webp)
+![QuestScout authenticated account page](docs/screenshots/05-my-account.webp)
 
 ### Upcoming bookings
 
-![QuestScout authenticated upcoming bookings](docs/screenshots/08-my-bookings.webp)
+![QuestScout authenticated upcoming bookings](docs/screenshots/06-my-bookings.webp)
 
 ### Room administration
 
-![QuestScout room administration](docs/screenshots/10-admin-rooms.webp)
+![QuestScout room administration](docs/screenshots/07-admin-rooms.webp)
 
 ### Booking administration
 
-![QuestScout booking administration](docs/screenshots/11-admin-bookings.webp)
+![QuestScout booking administration](docs/screenshots/08-admin-bookings.webp)
 
 ### User administration
 
-![QuestScout user administration](docs/screenshots/12-admin-users.webp)
+![QuestScout user administration](docs/screenshots/09-admin-users.webp)
 
 ### Mobile
 
@@ -116,10 +116,10 @@ instance may need a short moment to wake after a period of inactivity.
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/screenshots/13-home-mobile.webp" width="390" alt="QuestScout authenticated mobile home page">
+      <img src="docs/screenshots/10-home-mobile.webp" width="390" alt="QuestScout authenticated mobile home page">
     </td>
     <td align="center" width="50%">
-      <img src="docs/screenshots/14-quest-catalogue-mobile.webp" width="390" alt="QuestScout mobile quest catalogue">
+      <img src="docs/screenshots/11-quest-catalogue-mobile.webp" width="390" alt="QuestScout mobile quest catalogue">
     </td>
   </tr>
 </table>
