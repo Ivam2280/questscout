@@ -167,7 +167,7 @@ using password authentication and demo checkout.
 ### 1. Install the project
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Ivam2280/questscout.git
 cd questscout
 nvm use
 npm install
