@@ -6,8 +6,6 @@ import ScrollToTop from "../../components/ScrollToTopWrapper/ScrollToTopWrapper"
 ───────────────────────────────────────────── */
 const GlobalStyles = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
-
     :root {
       --red:      #c0392b;
       --red-hi:   #e74c3c;

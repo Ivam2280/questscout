@@ -101,6 +101,7 @@ function BookingPage() {
 
   const images = [escapeRoom.image_url, ...(escapeRoom.gallery || [])].filter(Boolean);
   const reviews = escapeRoom.reviews || [];
+  const roomDescription = escapeRoom.description?.trim() || "";
   // label используется только для подсказки (title) и скринридеров
   const facts = [
     {
@@ -201,7 +202,6 @@ function BookingPage() {
                       </strong>
                     </div>
                   </div>
-                  <p className="room-overview__description">{escapeRoom.description}</p>
                   <ul className="room-facts" aria-label="Room details">
                     {facts.map((fact) => (
                       <li
@@ -235,6 +235,13 @@ function BookingPage() {
                   </a>
                 </div>
               </section>
+
+              {roomDescription && (
+                <section className="room-description" aria-labelledby="room-description-title">
+                  <h2 id="room-description-title">Description</h2>
+                  <p className="room-description__text">{roomDescription}</p>
+                </section>
+              )}
 
               <section className="reserve-section" id="reserve-room" aria-labelledby="reserve-title">
                 <header className="booking-section-heading booking-section-heading--compact">

@@ -17,8 +17,6 @@ const EASE_IN_OUT    = [0.4, 0, 0.2, 1];
 // ─── Project-style tokens (matches UserHomePage) ───────────────────────────────
 const ModalStyles = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
-
     .pm-scope {
       --red:    #c0392b;
       --red-hi: #e74c3c;

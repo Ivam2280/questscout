@@ -27,7 +27,7 @@
   margin: 0;
   color: #f6f3ef;
   font-family: Barlow, sans-serif;
-  font-size: clamp(2.15rem, 3.2vw, 3.3rem);
+  font-size: clamp(1.72rem, 2.56vw, 2.64rem);
   font-weight: 900;
   letter-spacing: 0.025em;
   line-height: 1.02;
@@ -46,7 +46,7 @@
 }
 
 .about-introduction {
-  padding: clamp(62px, 7vw, 92px) 24px;
+  padding: clamp(40px, 4vw, 58px) 24px;
 }
 
 .about-copy,
@@ -69,7 +69,7 @@
 }
 
 .about-facts {
-  padding: clamp(44px, 5vw, 66px) 24px;
+  padding: clamp(30px, 3.2vw, 42px) 24px;
   background: #0d0d0e;
 }
 
@@ -114,7 +114,7 @@
 }
 
 .about-story-section {
-  padding: clamp(62px, 7vw, 88px) 24px;
+  padding: clamp(40px, 4vw, 56px) 24px;
 }
 
 .about-story-section:nth-child(even) {
@@ -146,7 +146,7 @@
 }
 
 .about-cta {
-  padding: clamp(64px, 7vw, 92px) 24px;
+  padding: clamp(40px, 4vw, 58px) 24px;
   text-align: center;
   background: #111112;
 }
@@ -227,17 +227,17 @@
   }
 
   .about-banner h1 {
-    font-size: clamp(2rem, 10.5vw, 2.75rem);
+    font-size: clamp(1.6rem, 8.4vw, 2.2rem);
     line-height: 1.06;
   }
 
   .about-introduction,
   .about-story-section {
-    padding: 48px 20px;
+    padding: 28px 20px;
   }
 
   .about-facts {
-    padding: 36px 20px;
+    padding: 22px 20px;
   }
 
   .about-facts-grid {
@@ -269,7 +269,7 @@
   }
 
   .about-cta {
-    padding: 52px 20px;
+    padding: 32px 20px;
   }
 
   .about-cta-actions {

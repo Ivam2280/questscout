@@ -44,7 +44,7 @@ const MODES = {
   EMAIL: {
     step: 1,
     total: 2,
-    title: "Sign in or sign up",
+    title: "Authentication",
     description: "Enter your email. We’ll find your account or create a new one.",
   },
   PASSWORD: {

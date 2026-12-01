@@ -232,12 +232,6 @@ const AdminLayout = () => {
   return (
     <>
       <GlobalStyles />
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link
-        href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap"
-        rel="stylesheet"
-      />
-
       <div className="admin-page flex h-screen overflow-hidden relative font-['DM_Sans',sans-serif]">
 
         <AnimatePresence>

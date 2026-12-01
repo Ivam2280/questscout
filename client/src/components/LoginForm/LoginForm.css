@@ -104,22 +104,6 @@
   font-weight: 700;
 }
 
-.auth-body {
-  animation: auth-enter 180ms ease-out both;
-}
-
-@keyframes auth-enter {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .auth-form {
   display: grid;
   gap: 17px;

@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap");
 
 .bookings-page {
   --bookings-bg: #0a0a0b;
@@ -50,7 +49,7 @@
 }
 
 .bookings-header h1 {
-  font-size: clamp(40px, 4.6vw, 60px);
+  font-size: clamp(26px, 2.94vw, 38px);
   line-height: 0.96;
 }
 
@@ -78,9 +77,11 @@
 }
 
 .bookings-header__stat span {
+  transform: translateY(2px);
   color: var(--bookings-muted);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
+  line-height: 1.25;
 }
 
 .bookings-toolbar {
@@ -639,13 +640,12 @@
   }
 
   .bookings-header h1 {
-    font-size: 44px;
+    font-size: 28px;
   }
 
   .bookings-header__stat {
-    flex-direction: column;
     align-items: center;
-    gap: 2px;
+    gap: 8px;
     padding: 3px 0 3px 16px;
   }
 
@@ -654,10 +654,10 @@
   }
 
   .bookings-header__stat span {
-    max-width: 70px;
-    font-size: 11px;
+    max-width: 76px;
+    font-size: 12px;
     line-height: 1.25;
-    text-align: center;
+    text-align: left;
   }
 
   .bookings-toolbar {
